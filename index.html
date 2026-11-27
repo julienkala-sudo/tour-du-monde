@@ -1,0 +1,2201 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#23483C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tour du monde">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Missions Tour du monde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Special+Elite&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style id="css">
+/* Carnet de voyage : papier kraft, billet d'embarquement, polaroïds, tampons. Cinq onglets, mode édition réservé au propriétaire. */
+:root {
+  --bg: #EDE0C4;
+  --surface: #FAF3E3;
+  --fg: #28231D;
+  --muted: #5F5543;
+  --line: #D2C3A1;
+  --accent: #B5382A;
+  --accent-fg: #FFF8EA;
+  --stamp: #8F600A;
+  --stamp-bg: #F6E3A9;
+  --done: #2E5E4E;
+  --lock: #8A7E66;
+  --danger: #A3261E;
+  --sea: #D3E6DF;
+  --land: #C2AC7C;
+  --polaroid: #FFFDF6;
+  --note: #FBE38E;
+  --forest: #23483C;
+  --ink1: #B5382A; --ink2: #2E5E4E; --ink3: #2B5C8A; --ink4: #7A3E8E; --ink5: #A9680F;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Special Elite", "Courier New", ui-monospace, monospace;
+  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1B1710; --surface: #26211A; --fg: #F1E6CD; --muted: #B5A88C; --line: #40382A;
+    --accent: #E2674F; --accent-fg: #201410; --stamp: #E9B955; --stamp-bg: #3A3118;
+    --done: #7FC8A4; --lock: #7D725C; --danger: #FF9A8C; --sea: #16302C; --land: #6B6040;
+    --polaroid: #F4EBD6; --note: #E6C75E;
+    --ink1: #F08A74; --ink2: #7FC8A4; --ink3: #7FB2E6; --ink4: #CC95DE; --ink5: #E9B955; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1B1710; --surface: #26211A; --fg: #F1E6CD; --muted: #B5A88C; --line: #40382A;
+  --accent: #E2674F; --accent-fg: #201410; --stamp: #E9B955; --stamp-bg: #3A3118;
+  --done: #7FC8A4; --lock: #7D725C; --danger: #FF9A8C; --sea: #16302C; --land: #6B6040;
+  --polaroid: #F4EBD6; --note: #E6C75E;
+  --ink1: #F08A74; --ink2: #7FC8A4; --ink3: #7FB2E6; --ink4: #CC95DE; --ink5: #E9B955; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg) var(--grain);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 56px;
+}
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+a { color: var(--accent); }
+h1, h2, h3 { text-wrap: balance; font-family: var(--font-display); }
+
+header { display: flex; flex-direction: column; gap: 12px; }
+.kicker { font-family: var(--font-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { font-weight: 800; font-size: clamp(2.1rem, 8.5vw, 3.3rem); line-height: 1.02; letter-spacing: -.02em; margin: 0; font-variation-settings: "SOFT" 100; }
+h2 { font-weight: 800; font-size: 1.45rem; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.2; margin: 0; }
+.crew { color: var(--muted); margin: 0; max-width: 54ch; }
+.crew strong { color: var(--fg); font-weight: 700; }
+.hint { margin: 0; color: var(--muted); font-size: 14px; max-width: 60ch; }
+.hand { font-family: var(--font-hand); font-size: 1.3rem; line-height: 1.2; }
+
+/* Onglets du carnet */
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a {
+  flex: none; padding: 8px 16px; min-height: 44px; display: inline-flex; align-items: center;
+  font-family: var(--font-mono); font-size: 14px; color: var(--fg); text-decoration: none;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
+}
+.tabs a:hover { border-color: var(--accent); }
+.tabs a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.tabs a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.status {
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px;
+  padding: 16px; display: flex; flex-direction: column; gap: 12px;
+}
+.status-line { margin: 0; font-weight: 500; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.bar { display: grid; gap: 3px; }
+.bar i { height: 8px; border-radius: 2px; background: var(--line); display: block; }
+.bar i.past { background: var(--done); }
+.bar i.now { background: var(--accent); }
+
+/* Billet d'embarquement */
+.ticket {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr);
+  background: var(--surface); border: 2px solid var(--fg); border-radius: 10px;
+  box-shadow: 4px 5px 0 rgba(40, 35, 29, .18);
+}
+.stub { position: relative; padding: 16px 14px; border-right: 2px dashed var(--fg); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; }
+.stub::before, .stub::after { content: ""; position: absolute; right: -11px; width: 20px; height: 20px; background: var(--bg); border: 2px solid var(--fg); border-radius: 50%; }
+.stub::before { top: -12px; clip-path: inset(50% 0 0 0); }
+.stub::after { bottom: -12px; clip-path: inset(0 0 50% 0); }
+.ticket .big { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.4rem, 13vw, 3.6rem); line-height: 1; letter-spacing: -.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ticket .lab { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.ticket .main { padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; align-content: center; min-width: 0; }
+.ticket .main div { min-width: 0; }
+.ticket .main b { display: block; font-weight: 700; overflow-wrap: anywhere; line-height: 1.25; }
+.ticket .main .wide { grid-column: 1 / -1; }
+.ticket .stub.long .big { font-size: clamp(1.6rem, 7vw, 2.3rem); }
+
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
+
+/* Bande de cartes postales */
+.strip { display: flex; gap: 14px; overflow-x: auto; padding: 10px 6px 16px; margin-inline: -6px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.strip button { flex: none; width: 150px; padding: 0; background: none; border: 0; text-align: left; scroll-snap-align: start; min-height: 0; }
+.strip button:nth-child(even) .polaroid { transform: rotate(1.6deg); }
+.strip button:nth-child(odd) .polaroid { transform: rotate(-1.4deg); }
+.strip button:hover .polaroid { transform: rotate(0) translateY(-3px); }
+
+/* Polaroïds et scènes */
+.scene { position: relative; overflow: hidden; aspect-ratio: 2 / 1; background-size: cover; background-position: center; }
+.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene.flagonly { background: var(--stamp-bg); display: grid; place-items: center; font-size: 3rem; }
+.polaroid { margin: 0; background: var(--polaroid); color: #2A2418; padding: 8px 8px 10px; border-radius: 2px; box-shadow: 0 2px 3px rgba(40, 35, 29, .25), 0 8px 14px rgba(40, 35, 29, .16); position: relative; transition: transform .2s; }
+.polaroid .scene { aspect-ratio: 4 / 3; }
+.polaroid figcaption { font-family: var(--font-hand); font-size: 1.35rem; line-height: 1.15; padding-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.polaroid figcaption small { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: #5F5543; }
+.polaroid.hero { transform: rotate(-.8deg); padding: 12px 12px 14px; }
+.polaroid.hero .scene { aspect-ratio: 16 / 10; }
+.polaroid.hero figcaption { font-size: 1.7rem; }
+.polaroid.mini figcaption { font-size: 1.2rem; }
+.polaroid::before { content: ""; position: absolute; top: -9px; left: 50%; width: 76px; height: 20px; margin-left: -38px; background: rgba(240, 214, 130, .72); transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.banner { aspect-ratio: 5 / 2; border-radius: 4px; border: 1.5px solid var(--line); }
+.banner.lock { filter: grayscale(.85) opacity(.55); }
+
+/* Frise des missions */
+ol.route { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.stop { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; }
+.rail { display: flex; flex-direction: column; align-items: center; }
+.pin {
+  width: 36px; height: 36px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 14px; font-variant-numeric: tabular-nums;
+  background: var(--surface); border: 2px solid var(--lock); color: var(--muted);
+}
+.line { width: 0; flex: 1; border-left: 3px dotted var(--lock); margin-block: 4px; min-height: 12px; }
+.stop:last-child .line { display: none; }
+.stop.open .pin { border-color: var(--accent); color: var(--accent); }
+.stop.now .pin { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.stop.done .pin { background: var(--done); border-color: var(--done); color: var(--surface); }
+
+.card {
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px;
+  padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  box-shadow: 0 2px 0 rgba(40, 35, 29, .08);
+}
+.stop .card { margin-bottom: 16px; }
+.stop.now .card { border-color: var(--accent); }
+.stop.locked .card { background: transparent; border-style: dashed; box-shadow: none; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 12px; flex-wrap: wrap; }
+.stop.locked h2 { color: var(--muted); }
+.dates { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.badge {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  padding: 2px 9px; border-radius: 3px; background: var(--accent); color: var(--accent-fg); width: fit-content; transform: rotate(-1.5deg);
+}
+
+.lockmsg { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 14px; }
+.lockmsg svg { flex: none; color: var(--lock); }
+
+button {
+  font: inherit; cursor: pointer; border-radius: 8px; padding: 11px 16px; min-height: 44px;
+  border: 1.5px solid transparent; transition: background-color .15s, border-color .15s, transform .1s;
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, .pinbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.reveal, .primary { background: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.reveal { align-self: flex-start; }
+.reveal:hover, .primary:hover { filter: brightness(1.08); }
+.primary:active, .reveal:active { transform: translateY(1px); }
+.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.ghost:hover { border-color: var(--accent); }
+.ghost[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.danger { background: transparent; color: var(--danger); border-color: var(--line); }
+.danger:hover { border-color: var(--danger); }
+
+.mission { display: flex; flex-direction: column; gap: 12px; animation: unfold .35s ease-out; }
+@keyframes unfold { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mission, .splash { animation: none; } .polaroid, button { transition: none; } }
+.mission-title { font-family: var(--font-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.mission p { margin: 0; max-width: 60ch; overflow-wrap: anywhere; }
+.bonus { border-left: 3px solid var(--stamp); padding-left: 12px; font-family: var(--font-hand); font-size: 1.35rem !important; line-height: 1.2; }
+.bonus b { color: var(--stamp); font-weight: 700; }
+.proche { background: var(--note); color: #2A2418; border-radius: 2px; padding: 12px 14px; font-family: var(--font-hand); font-size: 1.3rem !important; line-height: 1.2; transform: rotate(-.7deg); box-shadow: 0 3px 6px rgba(40, 35, 29, .22); }
+.proche b { color: #2A2418; font-weight: 700; }
+.check {
+  align-self: flex-start; background: transparent; color: var(--fg); border-color: var(--line);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.check:hover { border-color: var(--done); }
+.check .box { width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--lock); display: grid; place-items: center; flex: none; }
+.check[aria-pressed="true"] { border-color: var(--done); }
+.check[aria-pressed="true"] .box { background: var(--done); border-color: var(--done); color: var(--surface); }
+
+footer { display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 14px; }
+footer p { margin: 0; }
+
+/* Fil du jour */
+.feed { display: flex; flex-direction: column; gap: 16px; }
+.post { gap: 10px; }
+.post-date { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.post p { margin: 0; max-width: 60ch; overflow-wrap: anywhere; }
+.post .bigword { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1.15; }
+.post .ph { color: var(--muted); }
+.post .answer { background: var(--stamp-bg); color: var(--fg); border-radius: 6px; padding: 10px 12px; }
+.post .ghost { align-self: flex-start; }
+.kv { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.kv li { display: flex; flex-direction: column; gap: 0; }
+.kv span { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.kv b { font-weight: 500; overflow-wrap: anywhere; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 18px; }
+.q { display: flex; flex-direction: column; gap: 10px; border-top: 1.5px dashed var(--line); padding-top: 14px; }
+.q:first-of-type { border-top: 0; padding-top: 0; }
+.q p { margin: 0; font-weight: 500; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.opt { background: var(--bg); color: var(--fg); border-color: var(--line); text-align: left; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.good { border-color: var(--done); background: transparent; color: var(--done); font-weight: 700; }
+.opt.bad { border-color: var(--danger); background: transparent; color: var(--danger); }
+.opt.dim { opacity: .55; }
+.why { margin: 0; font-size: 14px; color: var(--muted); }
+.score { margin: 0; font-weight: 700; color: var(--accent); }
+
+/* Découvertes */
+.disc-top { display: flex; align-items: center; gap: 12px; }
+.flag { font-size: 2rem; line-height: 1; }
+.disc-top .kicker { color: var(--accent); }
+.facts { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 10px; max-width: 60ch; }
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.words li { background: var(--bg); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.words .fr { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.words .lo { font-weight: 700; overflow-wrap: anywhere; }
+.words .ph { font-size: 14px; color: var(--muted); }
+.taste p { margin: 0; max-width: 60ch; }
+.taste h3 { color: var(--stamp); }
+details { border-top: 1.5px dashed var(--line); padding-top: 10px; }
+summary { cursor: pointer; font-weight: 500; padding: 6px 0; }
+details ul { margin: 6px 0 0; padding-left: 1.1em; font-size: 14px; }
+.older { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.next { color: var(--muted); font-size: 14px; margin: 0; }
+.shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.shortcuts a { text-decoration: none; color: var(--fg); background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 2px; min-height: 44px; }
+.shortcuts a:hover { border-color: var(--accent); }
+.shortcuts a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.shortcuts b { font-family: var(--font-display); font-size: 1.1rem; }
+.shortcuts span { color: var(--muted); font-size: 14px; }
+
+/* Carte ancienne */
+.mapscroll { overflow-x: auto; border: 2px solid var(--fg); border-radius: 6px; background: var(--sea); box-shadow: 4px 5px 0 rgba(40, 35, 29, .18); }
+.map { display: block; width: 100%; min-width: 640px; height: auto; }
+.map .d0 { fill: var(--land); }
+.map .d1 { fill: var(--accent); opacity: .9; }
+.map .rt { fill: none; stroke: var(--fg); stroke-width: 1.4; stroke-dasharray: 2 4; stroke-linecap: round; opacity: .7; }
+.map .pc { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.map .pt { fill: var(--accent); font: 400 10px var(--font-mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.map .cp { fill: var(--fg); opacity: .6; }
+.map .cpt { fill: var(--fg); opacity: .7; font: 400 9px var(--font-mono); text-anchor: middle; }
+.map g.pinbtn { cursor: pointer; }
+.map g.now .pc { stroke: var(--accent); fill: var(--accent); }
+.map g.now .pt { fill: var(--accent-fg); }
+.map g.done .pc { fill: var(--done); stroke: var(--done); }
+.map g.done .pt { fill: var(--surface); }
+.map g.sel .pc { stroke-width: 4; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--surface); border-color: var(--line); color: var(--fg); padding: 8px 12px; min-height: 44px; border-radius: 999px; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.sec { display: flex; flex-direction: column; gap: 10px; }
+.sec + .sec { border-top: 1.5px dashed var(--line); padding-top: 14px; }
+.herowrap { padding: 14px 10px 4px; display: flex; flex-direction: column; gap: 14px; }
+
+/* Passeport */
+.pcover { background: var(--forest); color: #EBD9A0; border-radius: 6px 14px 14px 6px; border-left: 12px solid rgba(0, 0, 0, .28); padding: 22px 20px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; box-shadow: 4px 5px 0 rgba(40, 35, 29, .18); }
+.pcover b { font-family: var(--font-display); font-weight: 800; letter-spacing: .22em; font-size: 1.5rem; }
+.pcover span { font-family: var(--font-mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
+.pcover i { font-family: var(--font-hand); font-style: normal; font-size: 1.3rem; }
+.stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.stampbox { background: var(--polaroid); background-image: repeating-linear-gradient(0deg, transparent 0 21px, rgba(60, 90, 120, .1) 21px 22px); border: 1.5px solid var(--line); border-radius: 4px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.stampbox svg { width: 100%; max-width: 150px; height: auto; display: block; }
+.stampbox .st-label { font-family: var(--font-hand); font-size: 1.15rem; line-height: 1.1; color: #5F5543; text-align: center; margin: 0; }
+.stampbox.done .st-label { color: #2E5E4E; font-weight: 700; }
+
+/* Liste à emporter, sur papier ligné */
+.group { display: flex; flex-direction: column; gap: 0; }
+.group-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 6px; }
+.todo { display: flex; align-items: center; gap: 10px; padding: 2px 4px; min-height: 44px; border-top: 1.5px dotted var(--line); }
+.todo label { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; min-height: 44px; cursor: pointer; }
+.todo input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--done); }
+.todo span { overflow-wrap: anywhere; font-family: var(--font-hand); font-size: 1.3rem; line-height: 1.15; }
+.todo input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+.xbtn { flex: none; width: 44px; height: 44px; padding: 0; background: transparent; color: var(--muted); border: 0; font-size: 1.4rem; line-height: 1; border-radius: 8px; }
+.xbtn:hover { color: var(--danger); }
+.addrow { display: flex; gap: 8px; padding-top: 10px; flex-wrap: wrap; }
+.addrow input { flex: 1 1 160px; }
+.small { padding: 6px 12px; min-height: 36px; font-size: 14px; }
+.undo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--stamp-bg); border-radius: 6px; padding: 8px 12px; font-size: 14px; }
+.undo p { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+
+.install { border: 2px dashed var(--accent); }
+.install p { margin: 0; max-width: 60ch; }
+
+/* Barre propriétaire */
+.ownerbar {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 12px;
+  background: var(--surface); border: 1.5px dashed var(--stamp); border-radius: 8px;
+}
+
+/* Mode édition */
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+input[type="text"], input[type="date"], input[type="number"], textarea {
+  font: inherit; width: 100%; min-width: 0; padding: 10px 12px; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--bg); color: var(--fg);
+}
+textarea { resize: vertical; min-height: 84px; }
+.ed-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.ed-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ed-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.ed-list { display: flex; flex-direction: column; gap: 14px; }
+.ed-sub { border-top: 1.5px dashed var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 14px; }
+.photo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.photo-row img { width: 96px; height: 64px; object-fit: cover; border-radius: 6px; }
+.savebar {
+  position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;
+  background: var(--bg); padding-block: 12px; border-top: 1.5px solid var(--line);
+}
+.msg { margin: 0 auto 0 0; font-size: 14px; color: var(--danger); min-width: 0; overflow-wrap: anywhere; }
+.msg.ok { color: var(--done); }
+
+/* QR code */
+.qr { background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.qr canvas { width: 220px; height: 220px; max-width: 100%; image-rendering: pixelated; border-radius: 6px; align-self: flex-start; background: #fff; }
+
+/* Écran cadeau */
+.splash {
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  background: var(--forest) var(--grain); color: #F4E8C8;
+  padding: max(24px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  overflow-y: auto; animation: unfold .5s ease-out;
+}
+.splash .in { max-width: 520px; display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 2; }
+.splash .kicker { color: #EBD9A0; }
+.splash h1 { font-size: clamp(2.4rem, 11vw, 4.2rem); color: #FFF3D6; }
+.splash p { margin: 0; font-size: 1.05rem; max-width: 46ch; }
+.splash .gift { align-self: flex-start; background: #E8B64A; color: #2A2418; font-weight: 700; font-size: 1.05rem; padding: 14px 22px; box-shadow: 3px 4px 0 rgba(0, 0, 0, .35); }
+.splash .gift:focus-visible { outline-color: #FFF3D6; }
+.splash .polrow { display: flex; gap: 12px; padding: 6px 4px 10px; }
+.splash .polrow .polaroid { width: 31%; padding: 5px 5px 4px; }
+.splash .polrow .polaroid:nth-child(1) { transform: rotate(-4deg); }
+.splash .polrow .polaroid:nth-child(2) { transform: rotate(2deg) translateY(6px); }
+.splash .polrow .polaroid:nth-child(3) { transform: rotate(-1deg); }
+.splash .polrow .polaroid::before { width: 40px; height: 12px; margin-left: -20px; top: -6px; }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+</style>
+</head><body>
+<div id="app"></div>
+<script type="application/json" id="trip-data">
+{
+ "title": "Missions du tour du monde",
+ "crew": "Romain, Floriane, Olivia et Bastien",
+ "config": {
+  "prenom": "Romain",
+  "message": "Voici ton cadeau : une application pour suivre votre tour du monde. D'ici le départ, un nouvel article apparaît chaque jour dans ton fil : un fait, un mot à apprendre, un plat à goûter. Une fois sur place, chaque pays cache une mission à ouvrir le jour de votre arrivée. Ton premier défi t'attend à l'intérieur.",
+  "decouvertes": "2026-11-28"
+ },
+ "countries": [
+  {
+   "id": "us",
+   "name": "États-Unis",
+   "flag": "🇺🇸",
+   "lat": 39,
+   "lon": -98,
+   "rayon": 9,
+   "start": "2027-07-02",
+   "end": "2027-07-24",
+   "title": "Votre truc préféré",
+   "text": "Envoyez-nous un courrier pour raconter votre truc préféré aux États-Unis. Dites où vous étiez, ce que vous avez ressenti et pourquoi ça vous est resté en tête.",
+   "bonus": "Olivia et Bastien, ajoutez un dessin de ce moment.",
+   "proche": "",
+   "photo": "",
+   "langue": "anglais",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "Hello",
+     "phon": "hé-lo"
+    },
+    {
+     "fr": "merci",
+     "local": "Thank you",
+     "phon": "sank-iou"
+    },
+    {
+     "fr": "s'il vous plaît",
+     "local": "Please",
+     "phon": "pliiz"
+    },
+    {
+     "fr": "au revoir",
+     "local": "Goodbye",
+     "phon": "goud-baï"
+    }
+   ],
+   "faits": [
+    "La statue de la Liberté est un cadeau d'amitié du peuple français au peuple américain. Elle a été inaugurée le 28 octobre 1886 et mesure environ 46 mètres, sans le socle.",
+    "Yellowstone est le tout premier parc national des États-Unis, créé le 1er mars 1872. On y croise des bisons, des loups et des grizzlis, qu'il ne faut jamais approcher.",
+    "Les couleurs vives de la source Grand Prismatic, à Yellowstone, viennent de minuscules micro-organismes qui adorent l'eau très chaude."
+   ],
+   "gout": {
+    "nom": "Pancakes au sirop d'érable",
+    "texte": "Des crêpes épaisses et moelleuses servies au petit-déjeuner avec du sirop d'érable. Ce sirop s'obtient en faisant bouillir la sève des érables : il en faut environ 30 à 50 litres pour faire 1 litre de sirop."
+   },
+   "sources": [
+    {
+     "titre": "National Park Service : statue de la Liberté",
+     "url": "https://www.nps.gov/npnh/learn/news/fact-sheet-stli.htm"
+    },
+    {
+     "titre": "National Park Service : Yellowstone",
+     "url": "https://www.nps.gov/yell/index.htm"
+    },
+    {
+     "titre": "Encyclopaedia Britannica : maple syrup",
+     "url": "https://www.britannica.com/topic/maple-syrup"
+    }
+   ],
+   "capitale": "Washington D.C.",
+   "monnaie": "le dollar américain (USD)"
+  },
+  {
+   "id": "mx",
+   "name": "Mexique",
+   "flag": "🇲🇽",
+   "lat": 23.6,
+   "lon": -102.5,
+   "rayon": 7,
+   "start": "2027-07-25",
+   "end": "2027-08-09",
+   "title": "Le jury des saveurs",
+   "text": "Goûtez un plat de rue que vous n'aviez jamais mangé. Chacun le note sur 10 et vous nous envoyez le verdict dans un courrier, avec une photo des visages à la première bouchée.",
+   "bonus": "Apprenez à compter de 1 à 10 en espagnol et envoyez-nous la liste.",
+   "proche": "",
+   "photo": "",
+   "langue": "espagnol",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "Hola",
+     "phon": "o-la"
+    },
+    {
+     "fr": "merci",
+     "local": "Gracias",
+     "phon": "gra-ssias"
+    },
+    {
+     "fr": "s'il vous plaît",
+     "local": "Por favor",
+     "phon": "por fa-vor"
+    },
+    {
+     "fr": "au revoir",
+     "local": "Adiós",
+     "phon": "a-dyos"
+    }
+   ],
+   "faits": [
+    "Mexico a été construite sur les ruines de Tenochtitlán, la capitale aztèque, fondée vers 1325 sur une île du lac Texcoco.",
+    "Le Mexique compte 68 langues autochtones, réparties en 11 familles de langues, en plus de l'espagnol. Environ 7 millions de personnes parlent l'une d'elles.",
+    "Le mot « chocolat » vient du mot nahuatl « xocolatl ». Les Mayas et les Aztèques buvaient le chocolat chaud ou froid, très mousseux, et les Aztèques utilisaient aussi les fèves de cacao comme monnaie."
+   ],
+   "gout": {
+    "nom": "Tortillas de maïs et tamales",
+    "texte": "Le maïs est la base de la cuisine mexicaine : on en fait de fines galettes (les tortillas) et des tamales, une pâte de maïs cuite à la vapeur. La cuisine traditionnelle mexicaine est inscrite au patrimoine culturel immatériel de l'UNESCO depuis 2010."
+   },
+   "sources": [
+    {
+     "titre": "UNESCO : cuisine traditionnelle mexicaine",
+     "url": "https://ich.unesco.org/en/RL/traditional-mexican-cuisine-ancestral-ongoing-living-cultural-legacy-00400"
+    },
+    {
+     "titre": "Britannica Kids : Tenochtitlán",
+     "url": "https://kids.britannica.com/students/article/Tenochtitlán/480480"
+    },
+    {
+     "titre": "National Geographic Latinoamérica : langues autochtones du Mexique",
+     "url": "https://www.nationalgeographicla.com/historia/2025/08/dia-internacional-de-los-pueblos-indigenas-cuantas-lenguas-indigenas-existen-en-mexico-y-donde-se-hablan-mas"
+    }
+   ],
+   "capitale": "Mexico",
+   "monnaie": "le peso mexicain (MXN)"
+  },
+  {
+   "id": "cr",
+   "name": "Costa Rica",
+   "flag": "🇨🇷",
+   "lat": 9.9,
+   "lon": -84.2,
+   "rayon": 3,
+   "start": "2027-08-10",
+   "end": "2027-08-23",
+   "title": "Le carnet des bêtes",
+   "text": "Repérez cinq animaux sauvages et notez pour chacun où, quand et ce qu'il faisait. Dans votre courrier, présentez-nous celui qui vous a le plus surpris.",
+   "bonus": "Qui a vu l'animal le plus rare ? Le gagnant choisit le dessert du soir.",
+   "proche": "",
+   "photo": "",
+   "langue": "espagnol",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "Hola",
+     "phon": "o-la"
+    },
+    {
+     "fr": "merci",
+     "local": "Gracias",
+     "phon": "gra-ssias"
+    },
+    {
+     "fr": "s'il vous plaît",
+     "local": "Por favor",
+     "phon": "por fa-vor"
+    },
+    {
+     "fr": "au revoir",
+     "local": "Adiós, ou « Pura vida »",
+     "phon": "a-dyos, pou-ra vi-da"
+    }
+   ],
+   "faits": [
+    "Le Costa Rica n'a plus d'armée. Elle a été supprimée après la guerre civile de 1948, et la Constitution de 1949 a confirmé ce choix.",
+    "Le pays couvre environ 0,03 % de la surface de la Terre, mais abrite près de 6 % des espèces connues.",
+    "« Pura vida » (« vie pure ») est l'expression nationale : les Costaricains s'en servent pour dire bonjour, au revoir, ou que tout va bien."
+   ],
+   "gout": {
+    "nom": "Gallo pinto",
+    "texte": "Un mélange de riz et de haricots noirs (avec oignons, poivrons, coriandre), très souvent mangé au petit-déjeuner avec des œufs ou des bananes plantain frites. Son nom signifie « coq tacheté », à cause de son aspect moucheté."
+   },
+   "sources": [
+    {
+     "titre": "Harvard DRCLAS : Costa Rica's Path to Success",
+     "url": "https://revista.drclas.harvard.edu/?p=46848"
+    },
+    {
+     "titre": "TourMaG : au cœur de la Pura Vida",
+     "url": "https://www.tourmag.com/Au-coeur-de-la-Pura-Vida--l-expression-phare-du-Costa-Rica_a120124.html"
+    }
+   ],
+   "capitale": "San José",
+   "monnaie": "le colón costaricien (CRC)"
+  },
+  {
+   "id": "pf",
+   "name": "Polynésie française",
+   "flag": "🇵🇫",
+   "lat": -17.65,
+   "lon": -149.45,
+   "rayon": 3,
+   "start": "2027-08-24",
+   "end": "2027-09-06",
+   "title": "Ia ora na et mauruuru",
+   "text": "Apprenez à dire bonjour (ia ora na) et merci (mauruuru) en tahitien, et écrivez-nous une carte postale avec ces deux mots. Racontez le plus beau fond marin que vous avez vu.",
+   "bonus": "Ajoutez la couleur exacte de l'eau, avec vos propres mots.",
+   "proche": "",
+   "photo": "",
+   "langue": "tahitien (le français est la langue officielle)",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "'Ia ora na",
+     "phon": "ia o-ra na"
+    },
+    {
+     "fr": "merci",
+     "local": "Māuruuru",
+     "phon": "mââ-rou-rou-rou (r roulé)"
+    },
+    {
+     "fr": "au revoir",
+     "local": "Nānā",
+     "phon": "nââ-nââ"
+    }
+   ],
+   "faits": [
+    "La Polynésie française compte 118 îles réparties en 5 archipels (Société, Tuamotu, Marquises, Australes, Gambier), sur environ 5,5 millions de km² d'océan, soit presque dix fois la superficie de la France métropolitaine.",
+    "Toutes les perles de culture de Polynésie viennent d'une seule espèce d'huître, la Pinctada margaritifera : ce sont les célèbres perles noires de Tahiti, élevées surtout dans les lagons des Tuamotu.",
+    "L'alphabet tahitien est minuscule : 9 consonnes seulement (f, h, k, m, n, p, r, t, v), 5 voyelles (courtes ou longues) et un « coup de glotte » noté par une apostrophe."
+   ],
+   "gout": {
+    "nom": "Poisson cru au lait de coco",
+    "texte": "Considéré comme le plat national de Polynésie : du poisson frais du lagon ou du large, cru, assaisonné de jus de citron vert et de lait de coco. Frais, acidulé et crémeux à la fois."
+   },
+   "sources": [
+    {
+     "titre": "Larousse : Polynésie française",
+     "url": "https://www.larousse.fr/encyclopedie/autre-region/Polyn%C3%A9sie_fran%C3%A7aise/138652"
+    },
+    {
+     "titre": "Sustainable Pearls : perles de Polynésie",
+     "url": "https://www.sustainablepearls.org/fr/pearl-farming/pearl-farming-world-map/polynesie-francaise/"
+    },
+    {
+     "titre": "Lonely Planet : que manger à Tahiti",
+     "url": "https://www.lonelyplanet.fr/article/que-manger-tahiti"
+    }
+   ],
+   "capitale": "Papeete",
+   "monnaie": "le franc Pacifique, ou franc CFP (XPF)"
+  },
+  {
+   "id": "jp",
+   "name": "Japon",
+   "flag": "🇯🇵",
+   "lat": 36.2,
+   "lon": 138.3,
+   "rayon": 6,
+   "start": "2027-09-07",
+   "end": "2027-09-24",
+   "title": "L'objet génial",
+   "text": "Choisissez un objet ou un système du quotidien japonais qui vous paraît génial. Dans votre courrier, expliquez-nous à quoi il sert, comme si nous n'avions jamais rien vu de pareil.",
+   "bonus": "Apprenez à écrire votre prénom en katakana.",
+   "proche": "",
+   "photo": "",
+   "langue": "japonais",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "こんにちは (konnichiwa)",
+     "phon": "kon-ni-tchi-oua"
+    },
+    {
+     "fr": "merci",
+     "local": "ありがとう (arigatō)",
+     "phon": "a-ri-ga-tô"
+    },
+    {
+     "fr": "s'il vous plaît",
+     "local": "お願いします (onegai shimasu)",
+     "phon": "o-né-gaï shi-mass"
+    },
+    {
+     "fr": "au revoir",
+     "local": "さようなら (sayōnara)",
+     "phon": "sa-yô-na-ra"
+    }
+   ],
+   "faits": [
+    "Le Japon est un archipel de plus de 6 800 îles selon le décompte officiel, dont seulement quelques centaines sont habitées.",
+    "Environ les trois quarts du pays sont montagneux. Le mont Fuji, point culminant, atteint environ 3 776 mètres.",
+    "Le Japon compte environ 4 millions de distributeurs automatiques, qui vendent bien plus que des boissons."
+   ],
+   "gout": {
+    "nom": "Takoyaki",
+    "texte": "Des boulettes de pâte cuites dans un moule spécial, avec un morceau de poulpe à l'intérieur. On les sert chaudes, nappées de sauce, de mayonnaise, de flocons de bonite et d'algues. C'est une spécialité de rue née à Osaka."
+   },
+   "sources": [
+    {
+     "titre": "Nippon.com : près de 7 000 îles",
+     "url": "https://www.nippon.com/fr/japan-data/h00806/"
+    },
+    {
+     "titre": "Le Routard : géographie du Japon",
+     "url": "https://www.routard.com/guide/japon/1648/geographie.htm"
+    },
+    {
+     "titre": "Japan Travel : cuisine d'Osaka",
+     "url": "https://www.japan.travel/fr/ca/cuisine/kansai/osaka/"
+    }
+   ],
+   "capitale": "Tokyo",
+   "monnaie": "le yen (JPY)"
+  },
+  {
+   "id": "sg",
+   "name": "Singapour",
+   "flag": "🇸🇬",
+   "lat": 1.35,
+   "lon": 103.82,
+   "rayon": 2,
+   "start": "2027-09-25",
+   "end": "2027-09-27",
+   "title": "Trois jours, un repas",
+   "text": "Mangez dans un hawker centre, ces halles de petits stands. Dites-nous le plat préféré de chacun et une règle surprenante que vous avez remarquée en ville.",
+   "bonus": "Combien de langues avez-vous lues sur les panneaux ?",
+   "proche": "",
+   "photo": "",
+   "langue": "mandarin (Singapour a 4 langues officielles : anglais, mandarin, malais, tamoul)",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "你好 (nǐ hǎo)",
+     "phon": "ni hao"
+    },
+    {
+     "fr": "merci",
+     "local": "谢谢 (xièxie)",
+     "phon": "chié-chié"
+    },
+    {
+     "fr": "s'il vous plaît",
+     "local": "请 (qǐng)",
+     "phon": "tching"
+    },
+    {
+     "fr": "au revoir",
+     "local": "再见 (zàijiàn)",
+     "phon": "dzaï-djiène"
+    }
+   ],
+   "faits": [
+    "Singapour a quatre langues officielles : l'anglais, le mandarin, le malais et le tamoul. Le malais est la langue nationale.",
+    "Aux Gardens by the Bay, 18 « Supertrees » de 25 à 50 mètres de haut sont de grands jardins verticaux. Certains captent l'eau de pluie ou produisent de l'électricité solaire.",
+    "La culture des « hawkers » (cuisine de rue servie dans des centres communautaires) est inscrite au patrimoine culturel immatériel de l'humanité par l'UNESCO depuis 2020."
+   ],
+   "gout": {
+    "nom": "Riz au poulet hainanais",
+    "texte": "Du poulet poché tendre, servi avec du riz parfumé cuit dans le bouillon avec du gingembre et des feuilles de pandan, et trois sauces (piment, gingembre-ail, soja foncé). On le trouve dans les hawker centres."
+   },
+   "sources": [
+    {
+     "titre": "SG101 : les Supertrees de Singapour",
+     "url": "https://www.sg101.gov.sg/resources/archives/til-supertrees-in-singapore/"
+    },
+    {
+     "titre": "UNESCO : la culture des hawkers à Singapour",
+     "url": "https://ich.unesco.org/fr/RL/la-culture-des-hawkers-singapour-les-pratiques-culinaires-et-de-restauration-en-communaut-dans-un-contexte-urbain-multiculturel-01568"
+    }
+   ],
+   "capitale": "Singapour, une ville-État",
+   "monnaie": "le dollar de Singapour (SGD)"
+  },
+  {
+   "id": "vn",
+   "name": "Vietnam",
+   "flag": "🇻🇳",
+   "lat": 16,
+   "lon": 107.8,
+   "rayon": 4,
+   "start": "2027-09-28",
+   "end": "2027-10-01",
+   "title": "Le ballet des scooters",
+   "text": "Observez la circulation pendant dix minutes depuis un trottoir ou une terrasse. Racontez-nous la scène la plus incroyable que vous avez vue.",
+   "bonus": "Combien de personnes sur un seul scooter ? Notez le record.",
+   "proche": "",
+   "photo": "",
+   "langue": "vietnamien",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "Xin chào",
+     "phon": "sine tchao"
+    },
+    {
+     "fr": "merci",
+     "local": "Cảm ơn",
+     "phon": "kamm eune"
+    },
+    {
+     "fr": "s'il vous plaît",
+     "local": "Làm ơn",
+     "phon": "lamm eune"
+    },
+    {
+     "fr": "au revoir",
+     "local": "Tạm biệt",
+     "phon": "tam byète"
+    }
+   ],
+   "faits": [
+    "La baie d'Ha Long compte plus de 2 000 îles et îlots de calcaire, et une quarantaine de grottes. Elle est inscrite au patrimoine mondial de l'UNESCO depuis 1994.",
+    "Le vietnamien s'écrit avec l'alphabet latin, complété d'accents qui indiquent le ton : la même syllabe change de sens selon la mélodie avec laquelle on la dit.",
+    "Le Vietnam est l'un des plus grands producteurs de café du monde, surtout du café robusta."
+   ],
+   "gout": {
+    "nom": "Phở",
+    "texte": "Une soupe de nouilles de riz dans un bouillon parfumé, avec du bœuf ou du poulet, des herbes fraîches et un trait de citron vert. Beaucoup de Vietnamiens la mangent au petit-déjeuner."
+   },
+   "sources": [
+    {
+     "titre": "Le Routard : la baie d'Ha Long",
+     "url": "https://www.routard.com/reportages-de-voyage/cid141400-la-baie-d-ha-long-merveille-naturelle-du-vietnam.html"
+    }
+   ],
+   "capitale": "Hanoï",
+   "monnaie": "le dông (VND)"
+  },
+  {
+   "id": "kh",
+   "name": "Cambodge",
+   "flag": "🇰🇭",
+   "lat": 12.6,
+   "lon": 104.9,
+   "rayon": 3,
+   "start": "2027-10-02",
+   "end": "2027-10-14",
+   "title": "Lettre depuis un temple",
+   "text": "Écrivez à la personne de la famille de votre choix depuis le temple qui vous a le plus marqués. Dites lequel et pourquoi, et ce que vous y avez entendu et senti.",
+   "bonus": "Dessinez un détail de pierre sculptée.",
+   "proche": "",
+   "photo": "",
+   "langue": "khmer",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "សួស្តី (suosdei)",
+     "phon": "sou-ss-daï"
+    },
+    {
+     "fr": "merci",
+     "local": "អរគុណ (arkun)",
+     "phon": "or-koun"
+    },
+    {
+     "fr": "s'il vous plaît",
+     "local": "សូម (soum)",
+     "phon": "soum"
+    },
+    {
+     "fr": "au revoir",
+     "local": "លាហើយ (lea hœuy)",
+     "phon": "li-a haoï"
+    }
+   ],
+   "faits": [
+    "Angkor Vat a été construit dans la première moitié du XIIe siècle par le roi Suryavarman II, en l'honneur du dieu hindou Vishnu. Il a fallu environ 37 ans pour le terminer.",
+    "Angkor Vat figure sur le drapeau du Cambodge. Temple hindou à l'origine, il est devenu un lieu bouddhiste au fil des siècles.",
+    "Au centre d'Angkor Thom, le temple du Bayon compte 54 tours ornées de grands visages de pierre au sourire mystérieux. Les spécialistes ne sont pas d'accord sur qui ils représentent."
+   ],
+   "gout": {
+    "nom": "Amok",
+    "texte": "Un plat doux et parfumé : du poisson cuit à la vapeur avec de la crème de coco et des épices, souvent servi dans une petite coupelle en feuille de bananier."
+   },
+   "sources": [
+    {
+     "titre": "Le Routard : les temples d'Angkor",
+     "url": "https://www.routard.com/mag_carnet/339/angkor_toujours.htm"
+    }
+   ],
+   "capitale": "Phnom Penh",
+   "monnaie": "le riel (KHR), et le dollar américain est aussi très utilisé"
+  },
+  {
+   "id": "la",
+   "name": "Laos",
+   "flag": "🇱🇦",
+   "lat": 18.2,
+   "lon": 103.9,
+   "rayon": 3,
+   "start": "2027-10-15",
+   "end": "2027-10-25",
+   "title": "Une demi-journée sans programme",
+   "text": "Prenez une demi-journée sans rien planifier, au rythme du Laos. Racontez-nous ce que vous avez fait quand rien n'était prévu.",
+   "bonus": "Qui a eu l'idée la plus simple et la plus réussie ?",
+   "proche": "",
+   "photo": "",
+   "langue": "lao",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "ສະບາຍດີ (sabaidi)",
+     "phon": "sa-baï-di"
+    },
+    {
+     "fr": "merci",
+     "local": "ຂອບໃຈ (khop chai)",
+     "phon": "kop tchaï"
+    },
+    {
+     "fr": "s'il vous plaît",
+     "local": "ກະລຸນາ (kaluna)",
+     "phon": "ka-lou-na"
+    },
+    {
+     "fr": "au revoir",
+     "local": "ລາກ່ອນ (la kon)",
+     "phon": "la kône"
+    }
+   ],
+   "faits": [
+    "Dans la plaine des Jarres, des centaines de jarres de pierre géantes sont dispersées dans la campagne. Certaines pèsent environ six tonnes et dateraient de l'âge du fer. Personne n'est sûr de leur usage : des rituels funéraires sont l'hypothèse la plus courante.",
+    "Le Laos est le seul pays d'Asie du Sud-Est sans accès à la mer. Le grand fleuve Mékong le traverse du nord au sud.",
+    "Luang Prabang, au bord du Mékong, est une ville classée au patrimoine mondial de l'UNESCO."
+   ],
+   "gout": {
+    "nom": "Le riz gluant (khao niao)",
+    "texte": "Au Laos, on mange le riz gluant avec les doigts : on en prend une petite boulette, qu'on trempe dans les sauces ou qu'on accompagne de viande grillée et de légumes."
+   },
+   "sources": [
+    {
+     "titre": "Remote Lands : la plaine des Jarres",
+     "url": "https://www.remotelands.com/destination/plain-of-jars"
+    }
+   ],
+   "capitale": "Vientiane",
+   "monnaie": "le kip (LAK)"
+  },
+  {
+   "id": "ph",
+   "name": "Philippines",
+   "flag": "🇵🇭",
+   "lat": 12.9,
+   "lon": 122.8,
+   "rayon": 5,
+   "start": "2027-10-26",
+   "end": "2027-11-09",
+   "title": "Le vote des îles",
+   "text": "Chacun désigne sa plus belle plage ou son plus beau coucher de soleil. Envoyez-nous un courrier avec les quatre votes et les arguments de chacun.",
+   "bonus": "Un seul gagnant, et le droit de choisir le prochain endroit pour se baigner.",
+   "proche": "",
+   "photo": "",
+   "langue": "filipino (tagalog)",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "Kumusta",
+     "phon": "kou-mous-ta"
+    },
+    {
+     "fr": "merci",
+     "local": "Salamat",
+     "phon": "sa-la-mate"
+    },
+    {
+     "fr": "s'il vous plaît",
+     "local": "Pakiusap",
+     "phon": "pa-ki-ou-sap"
+    },
+    {
+     "fr": "au revoir",
+     "local": "Paalam",
+     "phon": "pa-a-lam"
+    }
+   ],
+   "faits": [
+    "Les Philippines comptent 7 641 îles, dont environ 2 000 sont habitées.",
+    "Luzon est la plus grande île du pays : c'est là que se trouve la capitale, Manille.",
+    "Le point culminant du pays est le mont Apo, sur l'île de Mindanao."
+   ],
+   "gout": {
+    "nom": "Halo-halo",
+    "texte": "Un dessert glacé très coloré : de la glace pilée avec du lait, des fruits, des haricots sucrés et une boule de glace. Son nom veut dire « mélange » en tagalog, et il faut tout mélanger avant de manger."
+   },
+   "sources": [
+    {
+     "titre": "Euronews : un archipel de 7 641 îles",
+     "url": "https://fr.euronews.com/2022/06/15/philippines-un-archipel-tropical-comprenant-7-641-iles"
+    }
+   ],
+   "capitale": "Manille",
+   "monnaie": "le peso philippin (PHP)"
+  },
+  {
+   "id": "in",
+   "name": "Inde",
+   "flag": "🇮🇳",
+   "lat": 22.5,
+   "lon": 79,
+   "rayon": 9,
+   "start": "2027-11-10",
+   "end": "2027-12-05",
+   "title": "Les cinq sens",
+   "text": "Dans un courrier, décrivez l'Inde avec vos cinq sens : une couleur, une odeur, un son, un goût et une sensation sous les doigts. Une phrase chacun, pas plus.",
+   "bonus": "Rapportez le son que vous aimeriez nous faire écouter.",
+   "proche": "",
+   "photo": "",
+   "langue": "hindi",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "नमस्ते (namaste)",
+     "phon": "na-mass-té"
+    },
+    {
+     "fr": "merci",
+     "local": "धन्यवाद (dhanyavaad)",
+     "phon": "dhan-ya-vâd"
+    },
+    {
+     "fr": "s'il vous plaît",
+     "local": "कृपया (kripya)",
+     "phon": "krip-ya"
+    },
+    {
+     "fr": "au revoir",
+     "local": "अलविदा (alvida), ou « namaste » aussi",
+     "phon": "al-vi-dâ"
+    }
+   ],
+   "faits": [
+    "Le Taj Mahal, à Agra, a été construit au XVIIe siècle par l'empereur moghol Shah Jahan en souvenir de son épouse Mumtaz Mahal. Il est en marbre blanc, et environ 20 000 ouvriers et artisans y auraient travaillé.",
+    "On pense que le jeu d'échecs est né en Inde, il y a plus de 1 400 ans, sous le nom de « chaturanga ».",
+    "La Constitution indienne reconnaît 22 langues, en plus de l'hindi et de l'anglais qui servent aux affaires de l'État."
+   ],
+   "gout": {
+    "nom": "Dosa",
+    "texte": "Une grande crêpe fine et croustillante, faite de riz et de lentilles fermentés. C'est une spécialité du sud de l'Inde, qu'on mange avec des chutneys et un bouillon épicé, le sambar."
+   },
+   "sources": [
+    {
+     "titre": "Vikidia : le Taj Mahal",
+     "url": "https://fr.vikidia.org/wiki/Taj_Mahal"
+    }
+   ],
+   "capitale": "New Delhi",
+   "monnaie": "la roupie indienne (INR)"
+  },
+  {
+   "id": "lk",
+   "name": "Sri Lanka",
+   "flag": "🇱🇰",
+   "lat": 7.87,
+   "lon": 80.7,
+   "rayon": 2,
+   "start": "2027-12-06",
+   "end": "2027-12-21",
+   "title": "Le bilan du tour du monde",
+   "text": "Dernière mission : chacun écrit son top 3 des moments du voyage, tous pays confondus, avec une phrase pour dire pourquoi. Envoyez-nous les quatre lettres ensemble.",
+   "bonus": "Ajoutez le pays où vous voudriez retourner en premier.",
+   "proche": "",
+   "photo": "",
+   "langue": "cinghalais",
+   "mots": [
+    {
+     "fr": "bonjour",
+     "local": "ආයුබෝවන් (ayubowan)",
+     "phon": "a-you-bo-ouane"
+    },
+    {
+     "fr": "merci",
+     "local": "ස්තූතියි (stuti)",
+     "phon": "stou-ti-yi"
+    },
+    {
+     "fr": "s'il vous plaît",
+     "local": "කරුණාකර (karunakara)",
+     "phon": "ka-rou-na-ka-ra"
+    },
+    {
+     "fr": "au revoir",
+     "local": "ගිහින් එන්නම් (gihin ennam)",
+     "phon": "gui-hine é-nam"
+    }
+   ],
+   "faits": [
+    "Sigiriya est une forteresse-palais construite sur un grand rocher rouge par le roi Kassyapa, à la fin du Ve siècle. Il faut monter environ 600 marches pour atteindre le sommet. Le site est classé à l'UNESCO.",
+    "C'est un Écossais, James Taylor, qui a introduit le thé à Ceylan. Aujourd'hui, de grandes plantations entourent Nuwara Eliya, la ville la plus haute du pays, à 1 900 mètres.",
+    "Dans le parc national de Minneriya, environ 400 éléphants se rassemblent au bord du même lac en fin d'après-midi, entre mai et novembre."
+   ],
+   "gout": {
+    "nom": "Kottu roti",
+    "texte": "Du roti (pain plat) haché en petits morceaux sur une grande plaque avec des légumes, des œufs ou du poulet et des épices. Le cuisinier le hache avec deux lames métalliques, ce qui fait une vraie musique dans la rue."
+   },
+   "sources": [
+    {
+     "titre": "Le Routard : le meilleur du Sri Lanka",
+     "url": "https://www.routard.com/fr/mag/dossier/a/le-meilleur-du-sri-lanka"
+    }
+   ],
+   "capitale": "Sri Jayawardenepura Kotte (la plus grande ville est Colombo)",
+   "monnaie": "la roupie sri-lankaise (LKR)"
+  }
+ ],
+ "checklist": [
+  {
+   "titre": "Papiers",
+   "items": [
+    "Passeports de toute la famille valides bien après le retour (plusieurs pays exigent 6 mois de validité restante)",
+    "Visas et autorisations de voyage à demander pays par pays, selon les règles en vigueur au moment du départ",
+    "Copies papier et numériques des passeports, assurances et billets",
+    "Inscrire la famille sur Ariane, le service du ministère des Affaires étrangères pour les voyageurs"
+   ]
+  },
+  {
+   "titre": "Santé",
+   "items": [
+    "Rendez-vous dans un centre de vaccination international pour les vaccins conseillés selon les pays",
+    "Assurance santé et rapatriement valable pour les 6 mois",
+    "Trousse à pharmacie, ordonnances et traitements habituels en quantité suffisante",
+    "Protection contre les moustiques",
+    "Lunettes ou lentilles de rechange"
+   ]
+  },
+  {
+   "titre": "Argent",
+   "items": [
+    "Cartes bancaires sans frais à l'étranger, et prévenir la banque",
+    "Une petite réserve d'argent liquide de secours"
+   ]
+  },
+  {
+   "titre": "Électronique",
+   "items": [
+    "Adaptateurs de prise universels",
+    "Chargeurs et batteries externes",
+    "Une solution de téléphone sur place (eSIM ou carte locale) pour chaque pays",
+    "Sauvegarde régulière des photos"
+   ]
+  },
+  {
+   "titre": "Missions et courrier",
+   "items": [
+    "Carnet d'adresses de la famille pour envoyer les courriers",
+    "Un carnet et des crayons pour les dessins d'Olivia et de Bastien",
+    "Quelques timbres ou la liste des postes dans chaque pays"
+   ]
+  },
+  {
+   "titre": "La maison pendant 6 mois",
+   "items": [
+    "Faire suivre le courrier ou le faire relever",
+    "Suspendre ou résilier les abonnements inutiles",
+    "Confier un double des clés à quelqu'un de confiance"
+   ]
+  }
+ ],
+ "posts": []
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script id="code">
+(function () {
+  "use strict";
+
+  var DAY = 86400000;
+  var SHARE_URL = "https://claude.ai/artifact/3bwksALShXCJdLXcxcqwq1";
+  var RESET = ':root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}';
+  var HEAD = '<title>Missions Tour du monde</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Special+Elite&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">\n';
+  var QRLIB = '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"><\/script>\n';
+  var TABS = [["accueil", "Accueil"], ["carte", "Carte"], ["missions", "Missions"], ["passeport", "Passeport"], ["liste", "À emporter"]];
+
+  /* Contours très simplifiés des terres (longitude, latitude), transformés en carte de points. */
+  var LAND = [
+    [[-168,65.5],[-166,68.5],[-156,71.3],[-141,69.7],[-128,70],[-115,68.5],[-100,68],[-95,71.5],[-85,69.5],[-82,66.5],[-86,64],[-93,61.5],[-94,58.7],[-90,57],[-85,55.2],[-82,52.9],[-79,51.5],[-78.5,55],[-77.5,59],[-78,62.3],[-73,62],[-70,59],[-65,60.3],[-61.5,56.5],[-57,53.5],[-60,50.3],[-66,50],[-70,47.2],[-64.5,48.8],[-65,45.8],[-61,45.5],[-66,43.8],[-70.5,43],[-70,41.7],[-74,40.5],[-75.5,38],[-76,35],[-78.5,33.8],[-81,31.5],[-80,27],[-80.3,25.3],[-82.5,27.5],[-83.5,29.7],[-85.5,29.7],[-89,30.2],[-90,29],[-93.5,29.7],[-97.2,27.5],[-97.5,24],[-97.8,21],[-96,19],[-94,18.2],[-91,18.7],[-90.5,21],[-87,21.5],[-87.5,18],[-88.2,16],[-84,15.8],[-83.2,14.2],[-83.7,11],[-82,9],[-79.5,9.5],[-77.5,8.8],[-79.5,8.2],[-81,7.8],[-83,8.3],[-85.7,10],[-87.5,13],[-91.5,14],[-94,16],[-96,15.7],[-101,17.3],[-105.5,20],[-105.3,22.5],[-109,25.5],[-110,23],[-112,25],[-114,28],[-117,32.5],[-120.5,34.5],[-122.5,37.5],[-124.3,40.5],[-124,46],[-124.7,48.3],[-123,49],[-127,50.8],[-130,54.5],[-133,57],[-137,58.5],[-140,60],[-146,60.8],[-152,59.5],[-156,57],[-160,55.5],[-164,54.7],[-158,58.5],[-162,59.5],[-165,61],[-166,62.5],[-161,64.5]],
+    [[-73,78],[-60,82],[-30,83.5],[-18,81],[-20,75],[-22,70],[-32,68],[-42,60],[-48,61],[-53,67],[-55,70],[-60,76]],
+    [[-80,73.5],[-70,71],[-62,67],[-65,63],[-72,63.5],[-78,65],[-85,69]],
+    [[-90,76.5],[-75,78],[-62,82],[-80,83],[-92,81]],
+    [[-118,70],[-105,69.5],[-101,71],[-106,73],[-118,72]],
+    [[-85,22],[-80,23.2],[-74,20.2],[-77.5,19.9],[-82,22.2]],
+    [[-74.4,18.5],[-72,19.9],[-68.4,18.6],[-71.5,17.7]],
+    [[-59,47.7],[-53,46.7],[-52.7,49],[-55.5,51.5]],
+    [[-24,65.5],[-18,66.3],[-13.5,65],[-18,63.4],[-22.5,63.8]],
+    [[-77.5,8.8],[-75.5,10.8],[-72,12],[-71.5,10.5],[-68,10.5],[-62,10.7],[-60,8.5],[-57,6],[-52,5],[-50,1.5],[-49,-0.5],[-44.5,-2.5],[-39,-3],[-35,-5.5],[-35.5,-9],[-39,-14],[-39,-18],[-41,-22],[-44.5,-23],[-48,-25.5],[-48.5,-28.5],[-52,-32],[-54,-34.7],[-57,-35],[-57.5,-38],[-62,-39],[-65,-41],[-63.5,-42.5],[-65.5,-45],[-67.5,-46.5],[-66,-48.5],[-69,-51],[-68.5,-52.5],[-65,-55],[-70,-55],[-74.5,-52],[-75.5,-47],[-73.5,-43],[-73.5,-39],[-71.5,-33],[-71.5,-30],[-70.5,-23],[-70,-18],[-76,-14],[-78.5,-10],[-81.3,-5],[-80,-2.5],[-80,0.5],[-78.8,1.7],[-77.5,4],[-77.5,6.5]],
+    [[-17.5,14.7],[-16.5,19],[-16,23.5],[-13,27.5],[-10,29.5],[-9.8,32],[-6.5,35.5],[-2,35.2],[3,36.8],[10,37.2],[11,33.5],[15,32.3],[20,32.2],[20,30.7],[25,31.6],[32,31.3],[32.5,29.9],[34,26],[37.2,21],[38.7,17.7],[41.5,14.5],[43.2,12.7],[44.5,10.5],[51.2,11.8],[48.5,6.5],[44,1.5],[41,-2],[39.2,-5.5],[39.5,-10],[40.7,-15],[35,-19.5],[35,-24],[32.8,-26],[32.5,-28.5],[30,-31.5],[27,-33.8],[22,-34.2],[18.4,-34.2],[17.5,-30.5],[15,-26.5],[14.5,-22],[11.8,-17],[13.5,-12],[12.2,-6],[9,-1],[9.5,3.5],[6,4.3],[2,6.2],[-2,4.8],[-7.5,4.3],[-12,7.5],[-15.5,11.2]],
+    [[32,31.3],[34.2,31.2],[34.9,29.5],[34.2,27.8],[32.5,29.9]],
+    [[49.3,-12],[50.5,-15.5],[47.5,-24.5],[45,-25.5],[43.3,-22.5],[44,-17],[46,-15.7]],
+    [[-9.5,37],[-9,43],[-1.8,43.5],[-1.2,46],[-4.5,48.5],[-1.5,49.7],[2,51],[4.5,53.2],[8.5,54],[8.5,57],[10.5,57.5],[10.5,55],[12,54.2],[14,54],[19,54.4],[21,57],[24,57.3],[24,59.5],[29,60],[23,60],[21.5,61.5],[21.5,63.5],[25,65],[22,65.8],[17.5,62.5],[18.5,60.2],[16,56.5],[13,55.5],[11,59],[8,58],[5,59.5],[5,62],[11,64.5],[14,67.5],[19,70],[26,71],[31,70.3],[41,67.5],[35,66],[34,64.5],[40,64.5],[44,66],[44,68.5],[53,68.5],[60,69],[68,69],[66,71],[73,72.5],[80,73.5],[88,75.5],[100,77],[105,77.5],[113,73.8],[130,71],[140,72.5],[150,71.5],[160,69.5],[170,70],[180,69],[180,65],[177,62.5],[170,60],[163,58],[162,55],[156.5,51],[156,57.5],[160,61],[155,59.5],[150,59.5],[143,59.2],[137,54.5],[141,52],[140,48],[135,43.3],[131,42.5],[129.5,41],[128,39.5],[129.4,36.5],[126.5,34.5],[126.5,37.5],[125,39.5],[121.5,39],[122,40.5],[118,39],[119,37],[122.5,37],[120.5,35.5],[121.7,32],[121.8,30.5],[120,26],[116,22.8],[111,21.5],[108,21.5],[106,19.5],[108.5,15.5],[109.3,12],[107,10.5],[105,8.6],[104.8,10.2],[103,10.5],[100.5,13.5],[99.5,10.5],[100.5,7],[103.5,4],[104.3,1.5],[103,1.8],[101,3],[98.5,8],[98.5,13],[97.5,16.5],[94.5,16],[94,19],[91.8,22.5],[89,21.8],[86.5,20],[84.5,18.3],[81.8,16.5],[80.2,13.4],[80,10.3],[79.5,9],[78,8.3],[77,8.1],[75,12],[73.5,17],[72.8,21],[70,20.8],[68.8,23.4],[67,24.8],[62,25.1],[57.3,25.7],[56.5,27],[54,26.7],[51,29],[48.5,30],[48,29.5],[50.2,26.5],[51.6,24.5],[54,24.2],[56.4,26.3],[56.3,24.5],[58.5,23.6],[59.8,22.5],[57.5,19],[52.5,16.4],[48,14],[44.5,12.7],[43,14],[42.5,16],[39.2,21.5],[35,28.2],[34.9,29.5],[34.2,31.2],[35.8,34],[36,36.3],[33,36.2],[30,36.3],[27.3,36.7],[26.2,39],[26.5,40.5],[23.5,40.2],[24,38],[22.8,36.5],[21.5,37],[21,39],[19.5,41],[19,42],[16,43.5],[13.7,45.2],[12.3,45.3],[12.5,44],[14,42.2],[16,41.5],[18.5,40.2],[17,39],[16,38],[15.7,40],[12.5,41.7],[10.5,43],[8.8,44.4],[7,43.7],[4.5,43.4],[3,42.5],[0.5,40.5],[-0.5,38.5],[-2,36.8],[-5.4,36],[-6.5,37]],
+    [[28.2,41.3],[28,44],[30,45.5],[33.5,46],[34.8,44.7],[38,47],[39.5,45],[37.5,44],[41.5,42],[41.7,41.5],[38,41],[35,42],[31,41.2],[29,41.2]],
+    [[47,45],[50,46.8],[53,46.5],[51.5,44.5],[53,42],[54,40.5],[53,37],[50.5,37],[49,38.5],[49.5,40.5],[47.5,43]],
+    [[-180,69],[-175,67.5],[-170,66],[-172,64.5],[-180,65]],
+    [[130.9,34],[132,35.5],[135.5,35.7],[136.8,37.2],[139,38],[140,40.5],[141.5,41.4],[141.8,39],[141,37],[140.8,35.7],[139.8,35],[137,34.6],[135.2,33.5],[133,33.9]],
+    [[140,42],[141.5,45.4],[145.5,43.3],[143,42],[141,41.6]],
+    [[129.8,33],[130.9,33.9],[131.8,33],[131.2,31.2],[130.3,31.3],[129.7,32.7]],
+    [[132.5,33.5],[134.5,34.2],[134.2,33.3],[133,32.8]],
+    [[142,46],[143.5,49],[143,53.5],[142,54]],
+    [[120.2,23],[121.5,25.2],[122,24.5],[120.8,22]],
+    [[108.7,19.2],[110.5,20.1],[111,19.6],[109.5,18.2]],
+    [[119.8,16.3],[120.5,18.5],[122.3,18.5],[122,16],[121.5,14.5],[124,12.8],[122,13.5],[120.6,14.2],[120.4,15.5]],
+    [[122,7],[123.5,8.5],[125.5,9.7],[126.5,7.5],[126,6.2],[124,6.5],[122.3,6.8]],
+    [[122,11.5],[123.5,11],[124.5,11],[125,12],[124.5,10.5],[123.5,10],[123,9.3],[122.5,10]],
+    [[117.2,8.4],[119.5,11.4],[119.6,10.5],[118,8.8]],
+    [[95.3,5.6],[98,4],[100.5,2],[104,-1.5],[106,-3],[105.8,-5.8],[102,-4],[98.5,0.5],[95.5,3]],
+    [[105.2,-6.8],[108,-6.3],[111,-6.6],[114.5,-7.8],[112,-8.4],[108,-7.8],[106,-7.3]],
+    [[109,1.5],[111,1.9],[113,3.3],[116.5,7],[119,5.2],[118,2.5],[117.8,1],[116.5,-1.5],[116,-3.8],[114,-4],[111.5,-3.3],[110,-1.7],[109,0]],
+    [[119.5,-5.4],[120.4,0.9],[124.8,1.2],[121.5,-1.2],[123.3,-4],[122.5,-5.2]],
+    [[131,-0.8],[134.5,-3],[138,-1.6],[144.5,-3.8],[147.5,-6.2],[150.5,-10.5],[147,-10],[143,-9],[141,-9.2],[139.5,-8],[138,-8.3],[136,-4.5],[133.5,-4],[132,-2.8]],
+    [[79.8,9.6],[81.8,7.5],[81.2,6.2],[80,6],[79.8,7.7]],
+    [[113.5,-22],[114.2,-26],[115,-34.2],[118,-35],[123.5,-33.8],[126,-32.3],[131,-31.5],[134,-32.8],[135.7,-34.8],[138,-35.5],[139.5,-37.3],[141.5,-38.3],[146,-39],[147.5,-37.8],[150,-37.3],[151,-33.9],[153,-30],[153.5,-27],[151,-23.5],[149,-20.5],[146,-18.8],[145.3,-15],[143.5,-14],[142.5,-10.8],[141.5,-13.5],[141.5,-17],[139.5,-17.5],[136.5,-15.8],[135.8,-12.2],[132,-11.3],[130.2,-12.5],[129.5,-14.8],[125.5,-14.5],[123.5,-17],[122.2,-18],[118,-20]],
+    [[144.7,-40.8],[148.3,-40.9],[147.9,-43.2],[146,-43.5]],
+    [[172.7,-34.5],[175,-37],[178.3,-37.7],[176.7,-40.5],[174.8,-41.5],[174.5,-39.5],[173.8,-36.5]],
+    [[172.7,-40.5],[174.3,-41.8],[171,-44.5],[169,-46.6],[166.5,-46],[168,-44],[171.5,-41.7]],
+    [[-5.5,50],[1.5,51.2],[1.7,52.8],[-0.2,54],[-1.8,55.6],[-2,57.6],[-3.8,57.7],[-5.5,58.6],[-6,56.5],[-5,55],[-3,54.8],[-3,53.3],[-4.5,53.3],[-5,51.8],[-3,51.4]],
+    [[-10,51.7],[-6,52],[-5.8,54.5],[-8,55.3],[-10,54]],
+    [[52,71],[57,70.5],[68,76.8],[61,76.2]]
+  ];
+
+  /* Illustrations : un décor par pays (ciel en dégradé CSS, silhouettes en SVG) */
+  var SCENES = {
+    us: { sky: "linear-gradient(180deg,#F9D48B 0%,#F59E6B 55%,#E8644B 100%)", svg: '<circle cx="300" cy="96" r="30" fill="#FFF2C9"/><path d="M0 150h22l8-32h40l8 32h60l10-20h34l8 20h210v50H0z" fill="#C4553A" opacity=".65"/><path d="M232 168l12-4 6-60h46l8 60 14 4v32H232z" fill="#8E3B2B"/><path d="M0 172q120-14 230 0t170-4v32H0z" fill="#D9683F"/><path d="M62 182v-48a5 5 0 0 1 10 0v48zM62 164h-12a4 4 0 0 1-4-4v-14a3.5 3.5 0 0 1 7 0v11h9zM72 156h10a4 4 0 0 0 4-4v-10a3.5 3.5 0 0 0-7 0v7h-7z" fill="#4A2A1D"/>' },
+    mx: { sky: "linear-gradient(180deg,#78CFE8 0%,#C9ECD9 55%,#FFE7A3 100%)", svg: '<circle cx="86" cy="58" r="26" fill="#FFD166"/><rect y="168" width="400" height="32" fill="#6B8E4E"/><rect x="130" y="152" width="200" height="16" fill="#B58F57"/><rect x="146" y="136" width="168" height="16" fill="#C29C62"/><rect x="162" y="120" width="136" height="16" fill="#CBA56B"/><rect x="178" y="104" width="104" height="16" fill="#D3AE74"/><rect x="194" y="88" width="72" height="16" fill="#DBB87F"/><rect x="208" y="74" width="44" height="14" fill="#B98B4E"/><rect x="222" y="88" width="16" height="80" fill="#EBD3A0"/><path d="M52 184v-44a4.5 4.5 0 0 1 9 0v44zM52 168h-10a4 4 0 0 1-4-4v-12a3.2 3.2 0 0 1 6.4 0v9h7.6zM61 160h9a4 4 0 0 0 4-4v-8a3.2 3.2 0 0 0-6.4 0v5h-6.6z" fill="#2F6B3A"/><path d="M340 184l8-26 8 26zM352 184l6-18 6 18z" fill="#3D7F5A"/>' },
+    cr: { sky: "linear-gradient(180deg,#8FD3F4 0%,#D8F1E3 100%)", svg: '<ellipse cx="228" cy="46" rx="20" ry="9" fill="#fff" opacity=".85"/><ellipse cx="246" cy="34" rx="13" ry="6" fill="#fff" opacity=".7"/><path d="M120 176L215 62l95 114z" fill="#5E6F5C"/><path d="M200 80l15-18 14 18-14-8z" fill="#4A5A49"/><path d="M0 176q80-52 160-8t140-14 100 8v38H0z" fill="#2E7D4F"/><path d="M0 190q100-26 200 0t200-6v16H0z" fill="#1F5E3A"/><path d="M62 192q6-40 18-64" stroke="#5B3A1E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M80 128q-30-10-44 8M80 128q30-14 46 2M80 128q-6-26-26-30M80 128q8-24 28-24" stroke="#1E7A3A" stroke-width="5" fill="none" stroke-linecap="round"/>' },
+    pf: { sky: "linear-gradient(180deg,#FFD9A8 0%,#BFEAF0 60%,#8EE4EF 100%)", svg: '<circle cx="320" cy="64" r="22" fill="#FFF4CC"/><path d="M104 122l28-52 16 24 22-44 30 72z" fill="#2F5D46"/><path d="M152 78l22-24 10 22z" fill="#3E7A5E"/><rect y="122" width="400" height="78" fill="#2EC4B6"/><rect y="150" width="400" height="50" fill="#1B9AAA"/><path d="M0 138q25-6 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/><g fill="#8B5E3C"><rect x="228" y="150" width="36" height="9"/><rect x="284" y="162" width="30" height="8"/></g><g fill="#D9A441"><path d="M222 150l23-14 23 14z"/><path d="M279 162l20-12 20 12z"/></g><path d="M236 159v9M256 159v9M290 170v8M308 170v8" stroke="#5B3A1E" stroke-width="2"/><path d="M40 200q4-44 14-66" stroke="#5B3A1E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M54 134q-26-8-38 6M54 134q26-12 40 2M54 134q-4-22-22-26M54 134q8-20 24-20" stroke="#1E7A3A" stroke-width="5" fill="none" stroke-linecap="round"/>' },
+    jp: { sky: "linear-gradient(180deg,#FFD9DF 0%,#FFF3E8 100%)", svg: '<circle cx="200" cy="72" r="32" fill="#E0314B"/><path d="M80 172L200 70l120 102z" fill="#5B7DB1"/><path d="M168 98l32-28 32 28-12-4-9 9-11-9-10 9-9-9z" fill="#fff"/><ellipse cx="110" cy="62" rx="30" ry="8" fill="#fff" opacity=".8"/><ellipse cx="290" cy="50" rx="26" ry="7" fill="#fff" opacity=".8"/><rect y="170" width="400" height="30" fill="#4F7F5E"/><g fill="#C1272D"><rect x="52" y="126" width="9" height="62"/><rect x="104" y="126" width="9" height="62"/><path d="M42 124q41-12 82 0v8H42z"/><rect x="50" y="140" width="66" height="6"/></g><g fill="#F6A9BA"><circle cx="330" cy="138" r="17"/><circle cx="348" cy="150" r="14"/><circle cx="316" cy="152" r="13"/></g><rect x="335" y="150" width="5" height="40" fill="#5B3A29"/>' },
+    sg: { sky: "linear-gradient(180deg,#2B1B5A 0%,#8E3E86 55%,#F08A73 100%)", svg: '<g fill="#1D2540"><rect x="150" y="80" width="15" height="96"/><rect x="183" y="80" width="15" height="96"/><rect x="216" y="80" width="15" height="96"/><path d="M128 80h125l10-9H120z"/><rect x="20" y="130" width="24" height="46"/><rect x="48" y="112" width="20" height="64"/><rect x="72" y="140" width="26" height="36"/><rect x="104" y="122" width="18" height="54"/></g><path d="M304 176v-60M346 176v-50M372 176v-40" stroke="#1D2540" stroke-width="5"/><g fill="#2D8F76"><ellipse cx="304" cy="112" rx="24" ry="9"/><ellipse cx="346" cy="122" rx="20" ry="8"/><ellipse cx="372" cy="134" rx="16" ry="7"/></g><rect y="176" width="400" height="24" fill="#241B4A"/><path d="M150 186h82M20 190h80M300 186h80" stroke="#F6C177" stroke-width="2" opacity=".6"/><g fill="#FFE6A8"><circle cx="40" cy="146" r="1.5"/><circle cx="58" cy="128" r="1.5"/><circle cx="86" cy="156" r="1.5"/><circle cx="110" cy="136" r="1.5"/></g>' },
+    vn: { sky: "linear-gradient(180deg,#E9F1F2 0%,#BFDAD8 100%)", svg: '<rect y="118" width="400" height="82" fill="#4FA7A3"/><rect y="150" width="400" height="50" fill="#2F7F86"/><path d="M250 120q22-70 52 0z" fill="#8DB4A5"/><path d="M300 120q35-96 72 0z" fill="#7FA899"/><path d="M20 126q22-86 46 0z" fill="#6E9A8A"/><path d="M68 126q32-104 62 0z" fill="#5E8A7A"/><path d="M158 154h74l-12 14h-48z" fill="#5B3A1E"/><path d="M192 150v-52l24 50z" fill="#C1272D"/><path d="M188 150v-40l-20 38z" fill="#D6482F"/><path d="M192 96v54" stroke="#3A2515" stroke-width="2"/><path d="M0 176q25-5 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>' },
+    kh: { sky: "linear-gradient(180deg,#FFB347 0%,#FF7E6B 60%,#E05A6D 100%)", svg: '<circle cx="200" cy="104" r="40" fill="#FFE8A3"/><g fill="#3B1F2B"><rect x="100" y="150" width="200" height="12"/><rect x="112" y="140" width="176" height="10"/><path d="M186 140V112q14-56 28 0v28z"/><path d="M146 140V120q10-38 20 0v20z"/><path d="M234 140V120q10-38 20 0v20z"/><path d="M122 140v-12q7-24 14 0v12zM264 140v-12q7-24 14 0v12z"/></g><rect y="162" width="400" height="38" fill="#E8836F"/><rect x="100" y="164" width="200" height="8" fill="#3B1F2B" opacity=".3"/><path d="M40 200q4-36 12-52M52 148q-18-6-28 6M52 148q18-8 28 2" stroke="#3B1F2B" stroke-width="4" fill="none" stroke-linecap="round"/>' },
+    la: { sky: "linear-gradient(180deg,#CFE8F1 0%,#F8F0D0 100%)", svg: '<path d="M0 134q60-52 130-14t130-10 140 14v66H0z" fill="#86AE90"/><path d="M0 156q80-40 170-12t160-14 70 12v58H0z" fill="#4F8A62"/><rect x="112" y="130" width="50" height="14" fill="#F1E3C0"/><path d="M104 130h66l-9-14h-48z" fill="#D9A441"/><path d="M120 116h34l-6-12h-22z" fill="#C9852B"/><path d="M137 104v-14" stroke="#C9852B" stroke-width="3"/><rect y="170" width="400" height="30" fill="#B8895A"/><path d="M240 184h86l-8 7h-70z" fill="#5B3A1E"/><path d="M0 178q40-5 80 0t80 0 80 0 80 0 80 0" stroke="#fff" stroke-width="2" opacity=".3" fill="none"/>' },
+    ph: { sky: "linear-gradient(180deg,#FFD07A 0%,#FF9A6B 55%,#E76F6A 100%)", svg: '<circle cx="210" cy="116" r="36" fill="#FFF0B8"/><rect y="120" width="400" height="80" fill="#1B9AAA"/><rect y="152" width="400" height="48" fill="#157C8C"/><path d="M0 122q42-34 92 0z" fill="#2F5D46"/><path d="M150 152q50 14 112 0l-10 11q-46 8-92 0z" fill="#F6F1E7"/><path d="M158 156q46 8 96 0" stroke="#C1272D" stroke-width="3" fill="none"/><path d="M170 152l-44 20M246 152l44 20" stroke="#5B3A1E" stroke-width="3"/><rect x="108" y="170" width="34" height="5" rx="2.5" fill="#5B3A1E"/><rect x="278" y="170" width="34" height="5" rx="2.5" fill="#5B3A1E"/><path d="M206 150v-52l30 48z" fill="#F6F1E7"/><path d="M340 200q-2-40 6-70" stroke="#2A2A1E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M346 130q-22-8-34 6M346 130q22-10 36 4M346 130q-4-20-20-24M346 130q6-18 22-20" stroke="#2A3B26" stroke-width="5" fill="none" stroke-linecap="round"/>' },
+    "in": { sky: "linear-gradient(180deg,#FFCF96 0%,#FDEBD3 100%)", svg: '<circle cx="320" cy="60" r="24" fill="#FFF3D1"/><g fill="#F6F1E7"><rect x="150" y="112" width="100" height="52"/><path d="M164 112a36 36 0 0 1 72 0z"/><rect x="199" y="58" width="2" height="16"/><path d="M142 112a9 9 0 0 1 18 0zM240 112a9 9 0 0 1 18 0z"/><rect x="108" y="76" width="10" height="88"/><rect x="282" y="76" width="10" height="88"/><path d="M106 76a7 7 0 0 1 14 0zM280 76a7 7 0 0 1 14 0z"/></g><path d="M186 164v-26a14 14 0 0 1 28 0v26z" fill="#D9CFC0"/><rect y="166" width="400" height="34" fill="#7CC6D6"/><rect x="150" y="170" width="100" height="26" fill="#F6F1E7" opacity=".35"/><path d="M40 166q4-26 14-40M54 126q-14-6-22 4M54 126q14-6 22 4" stroke="#3F6B4A" stroke-width="4" fill="none" stroke-linecap="round"/>' },
+    lk: { sky: "linear-gradient(180deg,#C5E7D6 0%,#F8ECC9 100%)", svg: '<path d="M118 164L140 82h124l26 82z" fill="#A9523A"/><rect x="140" y="74" width="124" height="9" fill="#2F7D4F"/><path d="M150 100h8M180 118h10M222 104h9M246 130h8" stroke="#7D3A28" stroke-width="3" opacity=".6"/><path d="M0 172q100-24 200 0t200-6v34H0z" fill="#4C9A5A"/><path d="M0 188q100-24 200 0t200-6v18H0z" fill="#3A7F48"/><path d="M0 180q100-20 200 0M0 194q100-18 200 0" stroke="#7BC48A" stroke-width="2" fill="none" opacity=".6"/><g fill="#3E312B"><ellipse cx="330" cy="164" rx="28" ry="15"/><circle cx="358" cy="156" r="10"/><path d="M364 160q16 6 12 28-3-14-14-18z"/><rect x="310" y="170" width="7" height="22"/><rect x="326" y="170" width="7" height="22"/><rect x="338" y="170" width="7" height="22"/><rect x="350" y="168" width="7" height="22"/></g>' }
+  };
+
+  var data = JSON.parse(document.getElementById("trip-data").textContent);
+  var app = document.getElementById("app");
+  var isEditor = false, preview = false, editing = false, qrOpen = false, qrUrl = SHARE_URL;
+  var draft = null, confirmDel = -1, editMsg = "", editMsgOk = false, selectedId = null;
+
+  var KEY = "tour-du-monde-progression";
+  /* Progression : toujours la même clé, jamais effacée par une mise à jour de l'appli.
+     Une nouvelle version ne fait qu'ajouter des champs : migrate() complète sans rien retirer. */
+  var SCHEMA = 2;
+  function obj(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : {}; }
+  function migrate(s) {
+    s = obj(s);
+    s.opened = obj(s.opened); s.done = obj(s.done); s.quiz = obj(s.quiz); s.list = obj(s.list);
+    if (!Array.isArray(s.mylist)) s.mylist = null;
+    s.gift = !!s.gift;
+    if (typeof s.lastBackup !== "string") s.lastBackup = "";
+    s.v = SCHEMA;
+    return s;
+  }
+  var saved = migrate({});
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      try { saved = migrate(JSON.parse(raw)); }
+      catch (e) { try { localStorage.setItem(KEY + "-secours", raw); } catch (e2) {} } /* illisible : on garde une copie, on n'écrase rien */
+    }
+  } catch (e) {}
+  var askedPersist = false;
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    /* Demande au navigateur de ne pas vider ces données pour faire de la place (après un premier geste, pour éviter toute fenêtre au chargement). */
+    if (!askedPersist) {
+      askedPersist = true;
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function (p) { if (!p) return navigator.storage.persist(); }).catch(function () {}); } catch (e) {}
+    }
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function parse(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function todayStart() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function fmtDay(d) { return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); }
+  function fmtFull(d) { return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
+  function fmtRange(s, e) {
+    var a = s.getMonth() === e.getMonth() && s.getFullYear() === e.getFullYear() ? String(s.getDate()) : fmtDay(s);
+    return a + " → " + fmtDay(e);
+  }
+  function safeUrl(u) { return /^https:\/\//.test(u || "") ? u : ""; }
+  function everything() { return isEditor && preview; }
+
+  var LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  var TICK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+
+  /* ---------- Données dérivées ---------- */
+  function getRows() {
+    return data.countries.map(function (c) { return { c: c, s: parse(c.start), e: parse(c.end) }; })
+      .filter(function (r) { return r.s && r.e; })
+      .sort(function (a, b) { return a.s - b.s; });
+  }
+  function state(r, today) {
+    if (everything()) return today >= r.s && today <= r.e ? "now" : "open";
+    if (today < r.s) return "locked";
+    if (today <= r.e) return "now";
+    return "open";
+  }
+  /* ---------- Fil du jour ---------- */
+  var HEADS = [
+    ["pays", "f0", "m0", "f1", "m1", "gout", "m2", "f2", "m3"],
+    ["f0", "pays", "gout", "m0", "f1", "m1", "m2", "f2", "m3"],
+    ["m0", "gout", "pays", "f0", "m1", "f1", "f2", "m2", "m3"],
+    ["gout", "m0", "f0", "pays", "m1", "m2", "f1", "m3", "f2"]
+  ];
+  var TAIL = ["qcap", "r0", "pack", "qmon", "r1", "teaser", "r2", "r3", "compte"];
+  var LABEL = { pays: "Le pays en bref", f: "Le saviez-vous ?", m: "Le mot du jour", gout: "À goûter", qcap: "Question express", qmon: "Question express", r: "Tu t'en souviens ?", pack: "Le pack de survie", teaser: "Une mission vous attend", compte: "Compte à rebours", jalon: "Compte à rebours", prepa: "À préparer", custom: "Message" };
+  var MILESTONES = { 200: "Plus que 200 jours. Le temps de préparer les sacs, les papiers et les envies.", 150: "150 jours : le voyage se rapproche.", 100: "Cent jours ! C'est le bon moment pour vérifier les passeports et les visas.", 75: "75 jours avant le départ. Un coup d'œil à la liste « À emporter » ?", 50: "50 jours. On commence à y croire vraiment.", 30: "Un mois avant le départ : les valises peuvent commencer à se remplir.", 21: "Trois semaines. Pensez aux dernières vaccinations et à l'assurance.", 14: "Deux semaines avant le départ !", 7: "Une semaine. Dernière ligne droite.", 3: "Trois jours.", 1: "Demain, c'est le grand départ !" };
+  var revealed = {}, feedLimit = 10;
+
+  function langShort(c) { return String(c.langue || "").split(" (")[0]; }
+  function avail(c, k) {
+    var m = /^([fmr])(\d)$/.exec(k);
+    if (m) { var i = +m[2]; return m[1] === "f" ? !!(c.faits && c.faits[i]) : !!(c.mots && c.mots[i]); }
+    if (k === "pays") return !!(c.capitale || c.monnaie);
+    if (k === "gout") return !!(c.gout && c.gout.nom);
+    if (k === "qcap") return !!c.capitale;
+    if (k === "qmon") return !!c.monnaie;
+    if (k === "pack") return !!(c.mots && c.mots.length > 1);
+    return true;
+  }
+  /* Un article par jour, du premier jour choisi jusqu'à la veille du départ. */
+  function buildFeed(rows) {
+    var posts = [], start = parse(data.config.decouvertes);
+    if (!rows.length || !start) return posts;
+    var depart = rows[0].s, D = Math.round((depart - start) / DAY);
+    var queues = rows.map(function (r, ri) {
+      return HEADS[ri % 4].concat(TAIL).filter(function (k) { return avail(r.c, k); }).map(function (k) { return { key: k, c: r.c, r: r }; });
+    });
+    var prepa = [];
+    (data.checklist || []).forEach(function (g) { (g.items || []).forEach(function (it) { prepa.push(it); }); });
+    var ptr = 0, pi = 0;
+    for (var d = 0; d < D; d++) {
+      var left = D - d, post = null;
+      if (MILESTONES[left]) post = { key: "jalon", left: left };
+      else if (d % 7 === 6 && prepa.length) post = { key: "prepa", item: prepa[pi++ % prepa.length] };
+      else {
+        for (var k = 0; k < rows.length; k++) {
+          var idx = (ptr + k) % rows.length;
+          if (queues[idx].length) { post = queues[idx].shift(); ptr = (idx + 1) % rows.length; break; }
+        }
+      }
+      if (post) { post.date = addDays(start, d); post.left = left; post.id = "p" + d; posts.push(post); }
+    }
+    (data.posts || []).forEach(function (p, i) {
+      var dt = parse(p.date);
+      if (dt && p.titre) posts.push({ key: "custom", date: dt, left: Math.round((depart - dt) / DAY), title: p.titre, texte: p.texte || "", id: "c" + i });
+    });
+    posts.sort(function (a, b) { return a.date - b.date; });
+    return posts;
+  }
+  function visiblePosts(posts, today) { return everything() ? posts : posts.filter(function (p) { return p.date <= today; }); }
+
+
+  function photoUrl(c) { return safeUrl(c.photo) || (/^\/_blob\/[0-9a-f]+$/.test(c.photo || "") ? c.photo : ""); }
+  function sceneHtml(c, cls) {
+    var u = photoUrl(c), s = SCENES[c.id];
+    if (u) return '<div class="scene ' + cls + '" style="background-image:url(\'' + esc(u) + '\')" role="img" aria-label="' + esc(c.name) + '"></div>';
+    if (s) return '<div class="scene ' + cls + '" style="background:' + s.sky + '" role="img" aria-label="Illustration : ' + esc(c.name) + '"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + s.svg + '</svg></div>';
+    return '<div class="scene flagonly ' + cls + '"><span aria-hidden="true">' + esc(c.flag || "") + '</span></div>';
+  }
+
+  function sourcesHtml(c) {
+    var li = (c.sources || []).map(function (s) {
+      var u = safeUrl(s.url);
+      return u ? '<li><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(s.titre) + '</a></li>' : "";
+    }).join("");
+    return li ? '<details><summary>Sources</summary><ul>' + li + '</ul></details>' : "";
+  }
+  function wordsList(c) {
+    return '<ul class="words">' + c.mots.map(function (m) {
+      return '<li><span class="fr">' + esc(m.fr) + '</span><span class="lo">' + esc(m.local) + '</span><span class="ph">' + esc(m.phon) + '</span></li>';
+    }).join("") + '</ul>';
+  }
+  function postView(p) {
+    var c = p.c, r = p.r, k = p.key, m = /^([fmr])(\d)$/.exec(k), i = m ? +m[2] : 0, kind = m ? m[1] : k;
+    var v = { kind: kind, kicker: LABEL[kind] || "", flag: c ? c.flag : "", title: "", body: "", src: "" };
+    function ans(text) {
+      return revealed[p.id] ? '<p class="answer">' + text + '</p>'
+        : '<button type="button" class="ghost" data-act="rev" data-id="' + p.id + '">Voir la réponse</button>';
+    }
+    if (kind === "pays") {
+      v.title = esc(c.name);
+      v.body = '<ul class="kv">' + (c.capitale ? '<li><span>Capitale</span><b>' + esc(c.capitale) + '</b></li>' : "") +
+        (c.monnaie ? '<li><span>Monnaie</span><b>' + esc(c.monnaie) + '</b></li>' : "") +
+        (c.langue ? '<li><span>Langue</span><b>' + esc(c.langue) + '</b></li>' : "") +
+        '<li><span>Votre séjour</span><b>' + fmtRange(r.s, r.e) + '</b></li></ul>';
+    } else if (kind === "f") {
+      v.title = esc(c.name); v.body = '<p>' + esc(c.faits[i]) + '</p>'; v.src = sourcesHtml(c);
+    } else if (kind === "m") {
+      var w = c.mots[i];
+      v.title = '« ' + esc(w.fr) + ' » en ' + esc(langShort(c));
+      v.body = '<p class="bigword">' + esc(w.local) + '</p><p class="ph">' + esc(w.phon) + '</p><p class="hint">Prononciation approximative, écrite pour un francophone.</p>';
+    } else if (kind === "gout") {
+      v.title = esc(c.gout.nom); v.body = '<p>' + esc(c.gout.texte) + '</p><p class="hint">Plat typique : ' + esc(c.name) + '.</p>'; v.src = sourcesHtml(c);
+    } else if (kind === "qcap") {
+      v.title = esc(c.name) + " : quelle est la capitale ?"; v.body = ans(esc(c.capitale));
+    } else if (kind === "qmon") {
+      v.title = esc(c.name) + " : quelle est la monnaie ?"; v.body = ans(esc(c.monnaie));
+    } else if (kind === "r") {
+      var w2 = c.mots[i];
+      v.title = esc(c.name) + " : comment dit-on « " + esc(w2.fr) + " » ?"; v.body = ans('<b>' + esc(w2.local) + '</b> · ' + esc(w2.phon));
+    } else if (kind === "pack") {
+      v.title = esc(c.name) + " : les " + c.mots.length + " mots à connaître"; v.body = wordsList(c) + '<p class="hint">Essayez de les dire à voix haute, tous ensemble.</p>';
+    } else if (kind === "teaser") {
+      v.title = esc(c.name); v.body = '<p>Une mission vous attend ici. Elle s\'ouvre le ' + esc(fmtFull(r.s)) + ', le jour de votre arrivée, pas avant !</p>';
+    } else if (kind === "compte") {
+      var n = Math.round((r.s - p.date) / DAY);
+      v.title = "Plus que " + n + " jour" + (n > 1 ? "s" : "") + " avant " + esc(c.name); v.body = '<p>Arrivée prévue le ' + esc(fmtFull(r.s)) + '.</p>';
+    } else if (kind === "jalon") {
+      v.title = "J-" + p.left; v.body = '<p>' + esc(MILESTONES[p.left]) + '</p>';
+    } else if (kind === "prepa") {
+      v.title = esc(p.item); v.body = '<p>À cocher dans la liste <a href="#liste">À emporter</a>.</p>';
+    } else {
+      v.title = esc(p.title); v.body = String(p.texte || "").split("\n").filter(Boolean).map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("");
+    }
+    return v;
+  }
+  function postHtml(p, today, bare) {
+    var v = postView(p), dd = Math.round((today - p.date) / DAY);
+    var when = dd <= 0 ? "Aujourd'hui" : dd === 1 ? "Hier" : fmtDay(p.date);
+    var head = bare ? "" : '<div class="post-date"><span>' + esc(when) + '</span><span class="num">J-' + p.left + '</span></div>';
+    var ban = (!bare && p.c && /^(pays|f|gout|teaser|compte|pack)$/.test(v.kind)) ? sceneHtml(p.c, "banner") : "";
+    return '<article class="card post">' + head + ban + '<div class="disc-top">' + (v.flag ? '<span class="flag" aria-hidden="true">' + esc(v.flag) + '</span>' : "") +
+      '<div><p class="kicker">' + esc(v.kicker) + '</p><h3>' + v.title + '</h3></div></div>' + v.body + v.src + '</article>';
+  }
+
+  /* Sauvegarde sans compte : un code à copier */
+  function makeCode() { try { return "TDM1:" + btoa(unescape(encodeURIComponent(JSON.stringify(saved)))); } catch (e) { return ""; } }
+  function cleanMyList(ml) {
+    if (!Array.isArray(ml)) return null;
+    var n = 0, out = [];
+    ml.slice(0, 40).forEach(function (g) {
+      if (!g || typeof g.titre !== "string") return;
+      var items = [];
+      (Array.isArray(g.items) ? g.items : []).forEach(function (it) {
+        if (!it || typeof it.t !== "string" || n >= 400) return;
+        var tx = it.t.trim().slice(0, 140); if (!tx) return;
+        items.push({ t: tx, ok: !!it.ok }); n++;
+      });
+      out.push({ titre: g.titre.trim().slice(0, 60) || "Divers", items: items });
+    });
+    return out;
+  }
+  function readCode(s) {
+    s = String(s || "").trim();
+    if (s.indexOf("TDM1:") !== 0) return null;
+    try {
+      var o = JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));
+      if (!o || typeof o !== "object") return null;
+      var out = { opened: {}, done: {}, quiz: {}, list: {}, mylist: cleanMyList(o.mylist), gift: !!o.gift, lastBackup: typeof o.lastBackup === "string" ? o.lastBackup : "" };
+      ["opened", "done", "quiz", "list"].forEach(function (k) { if (o[k] && typeof o[k] === "object") out[k] = o[k]; });
+      return out;
+    } catch (e) { return null; }
+  }
+  function lastBackupText() {
+    var d = parse(saved.lastBackup);
+    return d ? "Dernier code créé le " + fmtFull(d) + ". Crée un nouveau code de temps en temps : il contient toute ta progression." : "Tu n'as encore jamais créé de code de sauvegarde.";
+  }
+  function backupHtml() {
+    return '<details class="card"><summary>Sauvegarder ou récupérer ma progression</summary><div class="ed-sub" style="margin-top:12px">' +
+      '<p class="hint">Missions cochées, tampons, quiz et liste sont enregistrés sur cet appareil. Pour ne rien perdre en changeant de téléphone, crée un code, garde-le dans tes notes, puis colle-le sur le nouvel appareil.</p>' +
+      '<p class="hint" id="bkLast">' + esc(lastBackupText()) + '</p>' +
+      '<button type="button" class="ghost" data-act="bkmake" style="align-self:flex-start">Créer mon code</button>' +
+      '<textarea id="bkOut" readonly rows="3" aria-label="Mon code de sauvegarde" placeholder="Ton code apparaîtra ici"></textarea>' +
+      '<button type="button" class="ghost" data-act="bkcopy" style="align-self:flex-start">Copier le code</button>' +
+      '<div class="field"><label for="bkIn">Récupérer avec un code</label><textarea id="bkIn" rows="3" placeholder="Colle ici un code commençant par TDM1:"></textarea></div>' +
+      '<button type="button" class="ghost" data-act="bkrestore" style="align-self:flex-start">Récupérer ma progression</button>' +
+      '<p class="msg" id="bkMsg" role="status"></p></div></details>';
+  }
+
+  /* ---------- Quiz ---------- */
+  function quizQuestions(rows) {
+    var qs = [];
+    var n = rows.length;
+    if (n < 2) return qs;
+    function days(r) { return Math.round((r.e - r.s) / DAY) + 1; }
+    function opts(ci, q) {
+      var others = [];
+      for (var i = 0; i < n; i++) if (i !== ci) others.push(i);
+      var rot = (q * 3) % Math.max(others.length, 1);
+      others = others.slice(rot).concat(others.slice(0, rot)).slice(0, 3);
+      var pos = q % (others.length + 1);
+      others.splice(pos, 0, ci);
+      return others.map(function (i) { return rows[i].c; });
+    }
+    var longest = 0, shortest = 0;
+    rows.forEach(function (r, i) { if (days(r) > days(rows[longest])) longest = i; if (days(r) < days(rows[shortest])) shortest = i; });
+    qs.push({ q: "Dans quel pays restez-vous le plus longtemps ?", ans: rows[longest].c.id, opts: opts(longest, 0), why: rows[longest].c.name + " : " + days(rows[longest]) + " jours." });
+    qs.push({ q: "Et dans quel pays restez-vous le moins longtemps ?", ans: rows[shortest].c.id, opts: opts(shortest, 1), why: rows[shortest].c.name + " : " + days(rows[shortest]) + " jours." });
+    qs.push({ q: "Quel est le tout premier pays du voyage ?", ans: rows[0].c.id, opts: opts(0, 2), why: rows[0].c.name + ", à partir du " + fmtDay(rows[0].s) + "." });
+    var wi = -1;
+    rows.forEach(function (r, i) { if (wi < 0 && r.c.id === "jp" && r.c.mots && r.c.mots.length) wi = i; });
+    if (wi < 0) rows.forEach(function (r, i) { if (wi < 0 && r.c.mots && r.c.mots.length) wi = i; });
+    if (wi >= 0) {
+      var w = rows[wi].c.mots[0];
+      qs.push({ q: "Dans quel pays dit-on « " + w.phon + " » pour dire bonjour ?", ans: rows[wi].c.id, opts: opts(wi, 3), why: rows[wi].c.name + " : « " + w.local + " », en " + rows[wi].c.langue.split(" (")[0] + "." });
+    }
+    return qs;
+  }
+  function quizHtml(rows) {
+    var qs = quizQuestions(rows);
+    if (!qs.length) return "";
+    var score = 0, answered = 0;
+    var body = qs.map(function (q, qi) {
+      var chosen = saved.quiz[qi];
+      if (chosen) { answered++; if (chosen === q.ans) score++; }
+      var buttons = q.opts.map(function (c) {
+        var cls = "opt";
+        if (chosen) cls += c.id === q.ans ? " good" : (c.id === chosen ? " bad" : " dim");
+        return '<button type="button" class="' + cls + '" data-act="qz" data-q="' + qi + '" data-id="' + esc(c.id) + '"' + (chosen ? " disabled" : "") + '>' + esc(c.flag || "") + " " + esc(c.name) + '</button>';
+      }).join("");
+      return '<div class="q"><p>' + (qi + 1) + ". " + esc(q.q) + '</p><div class="opts">' + buttons + '</div>' +
+        (chosen ? '<p class="why">' + (chosen === q.ans ? "Bravo ! " : "Pas tout à fait. ") + esc(q.why) + '</p>' : "") + '</div>';
+    }).join("");
+    var foot = answered === qs.length
+      ? '<p class="score">Score : ' + score + " sur " + qs.length + (score === qs.length ? ". Sans faute, tu connais déjà le voyage par cœur !" : ". Tu connais déjà bien le voyage.") + '</p>'
+      : '<p class="hint">' + answered + " question" + (answered > 1 ? "s" : "") + " sur " + qs.length + ".</p>";
+    return '<section class="card quiz" aria-labelledby="quiz-t"><div><p class="kicker">Ton premier défi</p><h2 id="quiz-t">Le quiz de départ</h2></div>' + body + foot + '</section>';
+  }
+
+  /* ---------- Vues ---------- */
+  function ownerBar() {
+    if (!isEditor) return "";
+    return '<div class="ownerbar">' +
+      '<button type="button" class="primary" data-act="edit">Modifier</button>' +
+      '<button type="button" class="ghost" data-act="preview" aria-pressed="' + preview + '">' + (preview ? "Aperçu actif : revenir aux vraies dates" : "Aperçu : tout déverrouiller") + '</button>' +
+      '<button type="button" class="ghost" data-act="giftagain">Revoir l\'écran cadeau</button>' +
+      '<button type="button" class="ghost" data-act="qr" aria-pressed="' + qrOpen + '">QR code</button>' +
+      '</div>' + (qrOpen ? qrPanel() : "");
+  }
+  function qrPanel() {
+    return '<div class="qr"><div class="field"><label for="qrUrl">Lien public de la page</label>' +
+      '<input type="text" id="qrUrl" value="' + esc(qrUrl) + '" inputmode="url" autocomplete="off"></div>' +
+      '<canvas id="qrCanvas" width="220" height="220" role="img" aria-label="QR code du lien"></canvas>' +
+      '<p class="hint">Colle ici le lien obtenu avec « Partager » une fois la page rendue publique, puis enregistre l\'image.</p>' +
+      '<button type="button" class="ghost" data-act="qrsave" style="align-self:flex-start">Enregistrer l\'image</button>' +
+      '<p class="msg" id="qrMsg" role="status"></p></div>';
+  }
+  function tabsHtml(cur) {
+    return '<nav class="tabs" aria-label="Sections">' + TABS.map(function (t) {
+      return '<a href="#' + t[0] + '"' + (t[0] === cur ? ' aria-current="page"' : "") + '>' + t[1] + '</a>';
+    }).join("") + '</nav>';
+  }
+  function currentRoute() {
+    var h = (location.hash || "").replace("#", "");
+    return TABS.some(function (t) { return t[0] === h; }) ? h : "accueil";
+  }
+
+  function statusBlock(rows, today) {
+    var n = rows.length;
+    var first = rows[0].s, last = new Date(Math.max.apply(null, rows.map(function (r) { return r.e; })));
+    var total = Math.round((last - first) / DAY) + 1;
+    var current = rows.filter(function (r) { return today >= r.s && today <= r.e; })[0];
+    var line;
+    if (today < first) {
+      var left = Math.round((first - today) / DAY);
+      line = 'Départ dans <span class="num">' + left + '</span> jour' + (left > 1 ? "s" : "") + ', le ' + fmtFull(first) + '.';
+    } else if (today > last) {
+      line = "Le tour du monde est terminé. Bon retour à la maison !";
+    } else {
+      var d = Math.round((today - first) / DAY) + 1;
+      line = 'Jour <span class="num">' + d + '</span> sur <span class="num">' + total + '</span>' + (current ? ' · en ce moment : <strong>' + esc(current.c.name) + '</strong>' : "");
+    }
+    var bar = rows.map(function (r) {
+      var s = state(r, today);
+      return '<i class="' + (s === "now" ? "now" : (today > r.e ? "past" : "")) + '"></i>';
+    }).join("");
+    return '<div class="status" aria-live="polite"><p class="status-line">' + line + '</p><div class="bar" style="grid-template-columns:repeat(' + n + ',1fr)" aria-hidden="true">' + bar + '</div></div>';
+  }
+
+  /* Conseil d'installation : seulement sur la version hébergée, tant que l'appli n'est pas ouverte depuis l'icône */
+  function installHint() {
+    if (window.claude || window.Capacitor || saved.hideInstall) return "";
+    var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    if (standalone) return "";
+    return '<section class="card install"><h3>Installe l\'appli sur ton téléphone</h3>' +
+      '<p><b>iPhone</b> : dans Safari, touche le bouton Partager puis « Sur l\'écran d\'accueil ».<br><b>Android</b> : dans Chrome, menu ⋮ puis « Installer l\'application ».</p>' +
+      '<p class="hint">Ensuite, ouvre-la toujours depuis l\'icône : sur iPhone, l\'appli installée garde sa propre mémoire, séparée de Safari. Si tu as déjà commencé ici, crée un code de sauvegarde (en bas de l\'accueil) et colle-le dans l\'appli installée.</p>' +
+      '<button type="button" class="ghost small" data-act="hideinstall" style="align-self:flex-start">C\'est fait, masquer</button></section>';
+  }
+  function accueilHtml(rows, today) {
+    var first = rows[0].s;
+    var left = Math.round((first - today) / DAY);
+    var last = new Date(Math.max.apply(null, rows.map(function (r) { return r.e; })));
+    var count;
+    function tk(big, long, body) { return '<div class="ticket"><div class="stub' + (long ? " long" : "") + '"><span class="lab">' + (long ? "Statut" : "Départ dans") + '</span><span class="big">' + big + '</span></div><div class="main">' + body + '</div></div>'; }
+    if (left > 0) count = tk("J-" + left, false, '<div class="wide"><p class="lab">Passagers</p><b>' + esc(data.crew) + '</b></div><div><p class="lab">Destination</p><b>' + esc(rows[0].c.name) + '</b></div><div><p class="lab">Date</p><b>' + esc(fmtFull(first)) + '</b></div>');
+    else if (today <= last) count = tk("En route", true, '<div class="wide"><p class="lab">Passagers</p><b>' + esc(data.crew) + '</b></div><div class="wide"><p>Le voyage a commencé. Rendez-vous dans l\'onglet Missions.</p></div>');
+    else count = tk("Retour", true, '<div class="wide"><p class="lab">Passagers</p><b>' + esc(data.crew) + '</b></div><div class="wide"><p>Le tour du monde est terminé.</p></div>');
+    var strip = '<div class="strip" role="list" aria-label="Les pays du voyage">' + rows.map(function (r) {
+      return '<button type="button" role="listitem" data-act="gomap" data-id="' + esc(r.c.id) + '" aria-label="' + esc(r.c.name) + ' sur la carte"><figure class="polaroid mini">' + sceneHtml(r.c, "") + '<figcaption>' + esc(r.c.name) + '</figcaption></figure></button>';
+    }).join("") + '</div>';
+
+    var all = buildFeed(rows), vis = visiblePosts(all, today);
+    var newest = vis.slice().reverse(), shown = newest.slice(0, feedLimit);
+    var start = parse(data.config.decouvertes);
+    var feed;
+    if (!vis.length) {
+      feed = '<div class="card"><p class="hint">Le premier article arrive le ' + (start ? esc(fmtDay(start)) : "") + '. Ensuite, un nouvel article apparaît chaque jour jusqu\'au départ.</p></div>';
+    } else {
+      feed = shown.map(function (p) { return postHtml(p, today, false); }).join("") +
+        (newest.length > feedLimit ? '<button type="button" class="ghost" data-act="more" style="align-self:center">Voir les articles plus anciens</button>' : '<p class="next" style="text-align:center">C\'est le début du fil.</p>');
+    }
+    var note = today >= first ? '<p class="next">Les articles du jour s\'arrêtent au départ. Retrouvez les missions dans l\'onglet Missions.</p>' : "";
+    var cut = '<div class="shortcuts">' +
+      '<a href="#carte"><b>Carte</b><span>Les ' + rows.length + ' pays</span></a>' +
+      '<a href="#missions"><b>Missions</b><span>Une par pays</span></a>' +
+      '<a href="#passeport"><b>Passeport</b><span>Les tampons</span></a>' +
+      '<a href="#liste"><b>À emporter</b><span>Ne rien oublier</span></a></div>';
+    return '<header><p class="kicker">' + esc(data.crew) + '</p><h1>' + esc(data.title) + '</h1></header>' +
+      count + installHint() + strip + quizHtml(rows) +
+      '<div class="section-head"><h2>Le fil du jour</h2></div>' + note + '<div class="feed">' + feed + '</div>' + cut + backupHtml();
+  }
+
+  function missionsHtml(rows, today) {
+    var stops = rows.map(function (r, i) {
+      var c = r.c, s = state(r, today);
+      var isOpened = !!saved.opened[c.id], isDone = !!saved.done[c.id];
+      var cls = "stop " + (s === "locked" ? "locked" : "open") + (s === "now" ? " now" : "") + (isDone ? " done" : "");
+      var body;
+      if (s === "locked") {
+        body = '<p class="lockmsg">' + LOCK + 'Mission verrouillée. Elle s\'ouvre le ' + fmtDay(r.s) + '.</p>';
+      } else if (!isOpened) {
+        body = '<button type="button" class="reveal" data-act="reveal" data-id="' + esc(c.id) + '">Dévoiler la mission</button>';
+      } else {
+        body = '<div class="mission">' +
+          '<p class="mission-title">Mission · ' + esc(c.title) + '</p>' +
+          '<p>' + esc(c.text) + '</p>' +
+          (c.bonus ? '<p class="bonus"><b>Bonus</b> · ' + esc(c.bonus) + '</p>' : "") +
+          (c.proche ? '<p class="proche"><b>Un petit mot pour vous</b><br>' + esc(c.proche) + '</p>' : "") +
+          '<button type="button" class="check" data-act="done" data-id="' + esc(c.id) + '" aria-pressed="' + isDone + '">' +
+          '<span class="box">' + (isDone ? TICK : "") + '</span>Mission accomplie</button></div>';
+      }
+      return '<li class="' + cls + '"><div class="rail"><span class="pin">' + (isDone ? TICK : (i + 1)) + '</span><span class="line"></span></div>' +
+        '<div class="card">' + sceneHtml(c, "banner" + (s === "locked" ? " lock" : "")) + '<div class="card-head"><h2>' + esc(c.flag || "") + " " + esc(c.name) + '</h2><span class="dates">' + fmtRange(r.s, r.e) + '</span></div>' +
+        (s === "now" ? '<span class="badge">Pays en cours</span>' : "") + body + '</div></li>';
+    }).join("");
+    var nDone = rows.filter(function (r) { return saved.done[r.c.id]; }).length;
+    return '<header><p class="kicker">Une mission par pays</p><h1>Missions</h1>' +
+      '<p class="crew">Chaque mission s\'ouvre le jour d\'arrivée prévu dans le pays, pas avant.</p></header>' +
+      statusBlock(rows, today) + '<ol class="route">' + stops + '</ol>' +
+      '<footer><p>' + nDone + ' mission' + (nDone > 1 ? "s" : "") + ' accomplie' + (nDone > 1 ? "s" : "") + ' sur ' + rows.length + '.</p></footer>';
+  }
+
+  /* Carte en points */
+  var DOT_CACHE = null;
+  function inPoly(lon, lat, poly) {
+    var inside = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+  function landDots() {
+    if (DOT_CACHE) return DOT_CACHE;
+    var dots = [];
+    for (var lat = 80; lat >= -58; lat -= 2.5) {
+      for (var lon = -180; lon <= 180; lon += 2.5) {
+        var n = 0;
+        for (var k = 0; k < LAND.length; k++) if (inPoly(lon, lat, LAND[k])) n++;
+        if (n % 2 === 1) dots.push([lon, lat]);
+      }
+    }
+    DOT_CACHE = dots;
+    return dots;
+  }
+  var MW = 720, MH = 276;
+  function mx(lon) { return (lon + 180) / 360 * MW; }
+  function my(lat) { return (80 - lat) / 138 * MH; }
+  function circlePath(cx, cy, r) {
+    return "M" + (cx - r).toFixed(1) + " " + cy.toFixed(1) + "a" + r + " " + r + " 0 1 0 " + (2 * r) + " 0a" + r + " " + r + " 0 1 0 " + (-2 * r) + " 0z";
+  }
+  function compass() {
+    var x = 52, y = MH - 46;
+    return '<g aria-hidden="true"><circle cx="' + x + '" cy="' + y + '" r="24" fill="none" stroke="var(--fg)" stroke-width="1.2" opacity=".55"/>' +
+      '<path class="cp" d="M' + x + ' ' + (y - 22) + 'L' + (x + 5) + ' ' + y + 'L' + x + ' ' + (y + 22) + 'L' + (x - 5) + ' ' + y + 'Z"/>' +
+      '<path class="cp" d="M' + (x - 22) + ' ' + y + 'L' + x + ' ' + (y - 4) + 'L' + (x + 22) + ' ' + y + 'L' + x + ' ' + (y + 4) + 'Z" opacity=".35"/>' +
+      '<text class="cpt" x="' + x + '" y="' + (y - 28) + '">N</text></g>';
+  }
+  function mapSvg(rows, today) {
+    var pts = [];
+    rows.forEach(function (r, i) {
+      var c = r.c;
+      if (typeof c.lat === "number" && typeof c.lon === "number") pts.push({ r: r, i: i, lat: c.lat, lon: c.lon, rad: c.rayon || 4 });
+    });
+    var p0 = "", p1 = "";
+    landDots().forEach(function (d) {
+      var hi = pts.some(function (p) { var dx = d[0] - p.lon, dy = d[1] - p.lat; return dx * dx + dy * dy <= p.rad * p.rad; });
+      var path = circlePath(mx(d[0]), my(d[1]), hi ? 1.9 : 1.4);
+      if (hi) p1 += path; else p0 += path;
+    });
+    pts.forEach(function (p) { p.x = mx(p.lon); p.y = my(p.lat); });
+    for (var it = 0; it < 40; it++) {
+      for (var a = 0; a < pts.length; a++) for (var b2 = a + 1; b2 < pts.length; b2++) {
+        var dx = pts[b2].x - pts[a].x, dy = pts[b2].y - pts[a].y, dist = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        if (dist < 19) { var push = (19 - dist) / 2, ux = dx / dist, uy = dy / dist;
+          pts[a].x -= ux * push; pts[a].y -= uy * push; pts[b2].x += ux * push; pts[b2].y += uy * push; }
+      }
+    }
+    function ln(x1, y1, x2, y2) { return '<line class="rt" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>'; }
+    var lines = "";
+    for (var i = 1; i < pts.length; i++) {
+      var pa = pts[i - 1], pb = pts[i], dl = pb.lon - pa.lon;
+      if (Math.abs(dl) > 180) {
+        var sh = (dl > 0 ? -1 : 1) * MW;
+        lines += ln(pa.x, pa.y, pb.x + sh, pb.y) + ln(pa.x - sh, pa.y, pb.x, pb.y);
+      } else lines += ln(pa.x, pa.y, pb.x, pb.y);
+    }
+    var pins = pts.map(function (p) {
+      var s = state(p.r, today), cls = "pinbtn" + (s === "now" ? " now" : "") + (saved.done[p.r.c.id] ? " done" : "") + (p.r.c.id === selectedId ? " sel" : "");
+      return '<g class="' + cls + '" data-act="pin" data-id="' + esc(p.r.c.id) + '" role="button" tabindex="0" aria-label="' + esc(p.r.c.name) + '">' +
+        '<circle class="pc" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="8.5"/>' +
+        '<text class="pt" x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '">' + (p.i + 1) + '</text></g>';
+    }).join("");
+    return '<div class="mapscroll"><svg class="map" viewBox="0 0 ' + MW + " " + MH + '" role="img" aria-label="Carte du monde avec les pays du voyage">' +
+      '<path class="d0" d="' + p0 + '"/><path class="d1" d="' + p1 + '"/>' + lines + compass() + pins + '</svg></div>';
+  }
+  function countryPanel(r, rows, today) {
+    var c = r.c;
+    var hero = '<figure class="polaroid hero">' + sceneHtml(c, "") + '<figcaption><span>' + esc(c.flag || "") + " " + esc(c.name) + '</span><small>' + fmtRange(r.s, r.e) + '</small></figcaption></figure>';
+    var info = '<ul class="kv">' + (c.capitale ? '<li><span>Capitale</span><b>' + esc(c.capitale) + '</b></li>' : "") +
+      (c.monnaie ? '<li><span>Monnaie</span><b>' + esc(c.monnaie) + '</b></li>' : "") +
+      (c.langue ? '<li><span>Langue</span><b>' + esc(c.langue) + '</b></li>' : "") + '</ul>';
+    var all = buildFeed(rows).filter(function (p) { return p.r && p.r.c.id === c.id && p.key !== "pays"; });
+    var vis = visiblePosts(all, today);
+    var list = vis.slice().reverse().map(function (p) { return postHtml(p, today, true); }).join("");
+    var rest = all.length - vis.length;
+    var more = rest > 0 ? '<p class="next">' + rest + ' autre' + (rest > 1 ? "s" : "") + ' article' + (rest > 1 ? "s" : "") + ' sur ce pays arrive' + (rest > 1 ? "nt" : "") + ' dans le fil d\'ici le départ.</p>' : "";
+    return '<div class="card"><div class="herowrap">' + hero + info + '</div></div>' +
+      (list ? '<div class="feed">' + list + '</div>' : "") + more;
+  }
+
+  function carteHtml(rows, today) {
+    if (!selectedId || !rows.some(function (r) { return r.c.id === selectedId; })) {
+      var cur = rows.filter(function (r) { return today >= r.s && today <= r.e; })[0];
+      selectedId = (cur || rows[0]).c.id;
+    }
+    var sel = rows.filter(function (r) { return r.c.id === selectedId; })[0];
+    var chips = rows.map(function (r) {
+      return '<button type="button" class="chip" data-act="pin" data-id="' + esc(r.c.id) + '" aria-pressed="' + (r.c.id === selectedId) + '">' + esc(r.c.flag || "") + " " + esc(r.c.name) + '</button>';
+    }).join("");
+    return '<header><p class="kicker">Le trajet</p><h1>La carte</h1><p class="crew">Touche un pays pour découvrir ce qui l\'attend. Fais glisser la carte pour voir tout le trajet. Les infos sur chaque pays arrivent au fil des articles.</p></header>' +
+      mapSvg(rows, today) + '<div class="chips">' + chips + '</div>' + countryPanel(sel, rows, today);
+  }
+
+  function stampSvg(r, i, done) {
+    var rot = ((i * 37) % 25) - 12, c = r.c, shape = i % 3;
+    var words = String(c.name).split(" "), l1 = c.name, l2 = "";
+    if (c.name.length > 11 && words.length > 1) { l1 = words[0]; l2 = words.slice(1).join(" "); }
+    var ink = done ? "var(--ink" + (i % 5 + 1) + ")" : "var(--lock)";
+    var dash = done ? "" : ' stroke-dasharray="5 5"';
+    var dateTxt = r.s.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    var frame = shape === 0
+      ? '<circle cx="75" cy="75" r="66" fill="none" stroke="' + ink + '" stroke-width="4"' + dash + '/><circle cx="75" cy="75" r="58" fill="none" stroke="' + ink + '" stroke-width="1.5"/>'
+      : shape === 1
+        ? '<rect x="10" y="20" width="130" height="110" rx="10" fill="none" stroke="' + ink + '" stroke-width="4"' + dash + '/><rect x="17" y="27" width="116" height="96" rx="6" fill="none" stroke="' + ink + '" stroke-width="1.5"/>'
+        : '<ellipse cx="75" cy="75" rx="70" ry="58" fill="none" stroke="' + ink + '" stroke-width="4"' + dash + '/><ellipse cx="75" cy="75" rx="62" ry="50" fill="none" stroke="' + ink + '" stroke-width="1.5"/>';
+    return '<svg viewBox="0 0 150 150" role="img" aria-label="' + esc(c.name) + (done ? ", mission accomplie" : ", mission à accomplir") + '">' +
+      '<g transform="rotate(' + rot + ' 75 75)" opacity="' + (done ? .95 : .55) + '">' + frame +
+      '<text x="75" y="54" text-anchor="middle" font-size="24">' + esc(c.flag || "") + '</text>' +
+      '<text x="75" y="' + (l2 ? 76 : 82) + '" text-anchor="middle" font-size="15" font-weight="800" fill="' + ink + '" style="font-family:var(--font-display);text-transform:uppercase">' + esc(l1) + '</text>' +
+      (l2 ? '<text x="75" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="' + ink + '" style="font-family:var(--font-display);text-transform:uppercase">' + esc(l2) + '</text>' : "") +
+      '<text x="75" y="110" text-anchor="middle" font-size="11" fill="' + ink + '" style="font-family:var(--font-mono)">' + dateTxt + '</text>' +
+      '</g></svg>';
+  }
+  function passeportHtml(rows) {
+    var nDone = rows.filter(function (r) { return saved.done[r.c.id]; }).length;
+    var boxes = rows.map(function (r, i) {
+      var done = !!saved.done[r.c.id];
+      return '<div class="stampbox' + (done ? " done" : "") + '">' + stampSvg(r, i, done) + '<p class="st-label">' + (done ? "Mission accomplie" : "À gagner") + '</p></div>';
+    }).join("");
+    return '<header><p class="kicker">' + nDone + ' tampon' + (nDone > 1 ? "s" : "") + ' sur ' + rows.length + '</p><h1>Le passeport</h1>' +
+      '<p class="crew">Chaque mission accomplie laisse un tampon. Coche « Mission accomplie » dans l\'onglet Missions pour encrer le pays.</p></header>' +
+      '<div class="pcover"><span>Tour du monde</span><b>PASSEPORT</b><i>' + esc(data.crew) + '</i></div><div class="stamps">' + boxes + '</div>';
+  }
+
+  /* Liste personnelle : modifiable par celui qui l'utilise */
+  var confirmReset = false, confirmGr = -1, lastDel = null;
+  function myList() {
+    if (!saved.mylist) {
+      saved.mylist = (data.checklist || []).map(function (g, gi) {
+        return { titre: g.titre, items: (g.items || []).map(function (t) { return { t: t, ok: !!(saved.list && saved.list[gi + "|" + t]) }; }) };
+      });
+      persist();
+    }
+    return saved.mylist;
+  }
+  function listCount() { var n = 0, d = 0; myList().forEach(function (g) { g.items.forEach(function (it) { n++; if (it.ok) d++; }); }); return d + " sur " + n + " cochés"; }
+  function listeHtml() {
+    var ml = myList();
+    var groups = ml.map(function (g, gi) {
+      var items = g.items.map(function (it, ii) {
+        return '<div class="todo"><label><input type="checkbox" data-act="todo" data-g="' + gi + '" data-i="' + ii + '"' + (it.ok ? " checked" : "") + '><span>' + esc(it.t) + '</span></label>' +
+          '<button type="button" class="xbtn" data-act="li-del" data-g="' + gi + '" data-i="' + ii + '" aria-label="Retirer ' + esc(it.t) + '">×</button></div>';
+      }).join("");
+      var grHead = confirmGr === gi
+        ? '<div class="group-head"><h3>' + esc(g.titre) + '</h3><span><button type="button" class="danger small" data-act="gr-yes" data-g="' + gi + '">Oui, supprimer la rubrique</button> <button type="button" class="ghost small" data-act="gr-no">Non</button></span></div>'
+        : '<div class="group-head"><h3>' + esc(g.titre) + '</h3><button type="button" class="ghost small" data-act="gr-del" data-g="' + gi + '" aria-label="Supprimer la rubrique ' + esc(g.titre) + '">Supprimer la rubrique</button></div>';
+      return '<section class="card group">' + grHead + items +
+        '<div class="addrow"><input type="text" id="add-' + gi + '" data-addg="' + gi + '" maxlength="140" placeholder="Ajouter dans « ' + esc(g.titre) + ' »" aria-label="Ajouter dans ' + esc(g.titre) + '"><button type="button" class="primary" data-act="li-add" data-g="' + gi + '">Ajouter</button></div></section>';
+    }).join("");
+    var undo = lastDel ? '<div class="undo" role="status"><p>« ' + esc(lastDel.it.t) + ' » retiré.</p><button type="button" class="ghost small" data-act="li-undo">Annuler</button></div>' : "";
+    var newGr = '<section class="card"><h3>Nouvelle rubrique</h3><div class="addrow"><input type="text" id="newgr" maxlength="60" placeholder="Ex. : Les jeux pour le train" aria-label="Nom de la nouvelle rubrique"><button type="button" class="primary" data-act="gr-add">Créer</button></div></section>';
+    var reset = confirmReset
+      ? '<div class="undo"><p>Remettre la liste de départ ? Tes ajouts et tes cases cochées seront effacés.</p><span><button type="button" class="danger small" data-act="li-reset-yes">Oui, remettre</button> <button type="button" class="ghost small" data-act="li-reset-no">Non</button></span></div>'
+      : '<button type="button" class="ghost" data-act="li-reset" style="align-self:flex-start">Remettre la liste de départ</button>';
+    return '<header><p class="kicker">' + listCount() + '</p><h1>À ne pas oublier</h1>' +
+      '<p class="crew">C\'est ta liste : coche, ajoute ce que tu veux, retire ce qui ne sert pas. Tout reste enregistré sur cet appareil. Pour les règles d\'entrée de chaque pays, le plus fiable est le site <a href="https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/" target="_blank" rel="noopener">Conseils aux voyageurs</a> du ministère des Affaires étrangères.</p></header>' + undo + groups + newGr + reset;
+  }
+
+  function splashPols() {
+    var ids = ["jp", "pf", "kh"], rs = getRows(), out = "";
+    ids.forEach(function (id) { rs.forEach(function (r) { if (r.c.id === id && SCENES[id]) out += '<figure class="polaroid">' + sceneHtml(r.c, "") + '</figure>'; }); });
+    return out ? '<div class="polrow" aria-hidden="true">' + out + '</div>' : "";
+  }
+  function splashHtml() {
+    var cfg = data.config;
+    return '<div class="splash" role="dialog" aria-modal="true" aria-labelledby="sp-t"><canvas id="confetti" aria-hidden="true"></canvas><div class="in">' +
+      '<p class="kicker">28 novembre</p><h1 id="sp-t">Joyeux anniversaire ' + esc(cfg.prenom) + ' !</h1>' +
+      '<p>' + esc(cfg.message) + '</p>' + splashPols() + '<button type="button" class="gift" data-act="gift">Ouvrir mon cadeau</button></div></div>';
+  }
+
+  function viewHtml() {
+    var today = todayStart();
+    var rows = getRows();
+    var route = currentRoute();
+    var head = ownerBar() + tabsHtml(route);
+    if (!rows.length) {
+      return '<div class="wrap">' + head + '<header><h1>' + esc(data.title) + '</h1><p class="crew">Aucun pays pour le moment.</p></header></div>';
+    }
+    var body = route === "carte" ? carteHtml(rows, today) : route === "missions" ? missionsHtml(rows, today)
+      : route === "passeport" ? passeportHtml(rows) : route === "liste" ? listeHtml() : accueilHtml(rows, today);
+    return '<div class="wrap">' + head + body + '</div>' + (!saved.gift && data.config.prenom ? splashHtml() : "");
+  }
+
+  /* ---------- Mode édition ---------- */
+  function field(label, path, value, kind, extra) {
+    var id = "f-" + path.replace(/\./g, "-");
+    var attrs = 'id="' + id + '" data-p="' + path + '"' + (extra || "");
+    var input = kind === "area"
+      ? '<textarea ' + attrs + (extra && /rows=/.test(extra) ? "" : ' rows="3"') + '>' + esc(value) + '</textarea>'
+      : '<input type="' + (kind || "text") + '" ' + attrs + ' value="' + esc(value) + '">';
+    return '<div class="field"><label for="' + id + '">' + esc(label) + '</label>' + input + '</div>';
+  }
+  function motsToText(m) { return (m || []).map(function (x) { return [x.fr, x.local, x.phon].join(" | "); }).join("\n"); }
+  function textToMots(t) {
+    return String(t || "").split("\n").map(function (l) { return l.split("|").map(function (s) { return s.trim(); }); })
+      .filter(function (p) { return p[0] && p[1]; }).map(function (p) { return { fr: p[0], local: p[1], phon: p[2] || "" }; });
+  }
+  function textToPosts(t) {
+    return String(t || "").split("\n").map(function (l) { return l.split("|").map(function (s) { return s.trim(); }); })
+      .filter(function (p) { return parse(p[0]) && p[1]; }).map(function (p) { return { date: p[0], titre: p[1], texte: p.slice(2).join(" | ") }; });
+  }
+  function listToText(g) {
+    return (g || []).map(function (x) { return "# " + x.titre + "\n" + (x.items || []).join("\n"); }).join("\n\n");
+  }
+  function textToList(t) {
+    var out = [], cur = null;
+    String(t || "").split("\n").forEach(function (l) {
+      l = l.trim(); if (!l) return;
+      if (l.charAt(0) === "#") { cur = { titre: l.replace(/^#+\s*/, ""), items: [] }; out.push(cur); }
+      else { if (!cur) { cur = { titre: "Divers", items: [] }; out.push(cur); } cur.items.push(l); }
+    });
+    return out;
+  }
+  function editorHtml() {
+    var cards = draft.countries.map(function (c, i) {
+      var p = "countries." + i + ".";
+      var del = confirmDel === i
+        ? '<span><button type="button" class="danger" data-act="delyes" data-i="' + i + '">Oui, supprimer</button> <button type="button" class="ghost" data-act="delno">Non</button></span>'
+        : '<button type="button" class="danger" data-act="del" data-i="' + i + '">Supprimer</button>';
+      var photo = c.photo ? '<img src="' + esc(c.photo) + '" alt="Photo de ' + esc(c.name) + '"><button type="button" class="ghost" data-act="photodel" data-i="' + i + '">Retirer la photo</button>' : "";
+      return '<div class="ed-card"><div class="ed-top"><span class="kicker">Pays ' + (i + 1) + '</span>' + del + '</div>' +
+        field("Pays", p + "name", c.name) +
+        '<div class="ed-dates">' + field("Arrivée", p + "start", c.start, "date") + field("Départ", p + "end", c.end, "date") + '</div>' +
+        field("Titre de la mission", p + "title", c.title) +
+        field("Mission", p + "text", c.text, "area") +
+        field("Bonus (facultatif)", p + "bonus", c.bonus, "area") +
+        field("Petit mot caché d'un proche (facultatif)", p + "proche", c.proche, "area") +
+        '<details><summary>Fiche découverte, photo et carte</summary><div class="ed-sub">' +
+        '<div class="field"><label for="ph-' + i + '">Photo du pays (facultatif)</label><div class="photo-row">' + photo +
+        '<input type="file" id="ph-' + i + '" accept="image/*" data-photo="' + i + '"></div></div>' +
+        field("Langue des mots", p + "langue", c.langue) +
+        field("Capitale", p + "capitale", c.capitale) + field("Monnaie", p + "monnaie", c.monnaie) +
+        field("Mots (un par ligne : français | local | prononciation)", p + "_mots", c._mots, "area", ' rows="4"') +
+        field("Faits surprenants (un par ligne)", p + "_faits", c._faits, "area", ' rows="4"') +
+        field("Plat ou saveur : nom", p + "gout.nom", c.gout && c.gout.nom) +
+        field("Plat ou saveur : description", p + "gout.texte", c.gout && c.gout.texte, "area") +
+        '<div class="ed-dates">' + field("Drapeau (emoji)", p + "flag", c.flag) + field("Latitude", p + "lat", c.lat == null ? "" : c.lat, "text", ' inputmode="decimal"') + field("Longitude", p + "lon", c.lon == null ? "" : c.lon, "text", ' inputmode="decimal"') + '</div>' +
+        '</div></details></div>';
+    }).join("");
+    return '<div class="wrap"><header><p class="kicker">Mode édition</p><h1>Modifier</h1>' +
+      '<p class="hint">Les changements sont visibles par tous dès que tu enregistres. Les pays sont classés par date d\'arrivée.</p></header>' +
+      '<div class="ed-card"><h3>Page et cadeau</h3>' + field("Titre de la page", "title", draft.title) + field("Voyageurs", "crew", draft.crew) +
+      field("Prénom de l'anniversaire", "config.prenom", draft.config.prenom) +
+      field("Message de l'écran cadeau", "config.message", draft.config.message, "area") +
+      field("Premier article du fil le (puis un par jour jusqu'au départ)", "config.decouvertes", draft.config.decouvertes, "date") + '</div>' +
+      '<div class="ed-list">' + cards + '</div>' +
+      '<button type="button" class="ghost" data-act="add" style="align-self:flex-start">Ajouter un pays</button>' +
+      '<div class="ed-card"><h3>Articles supplémentaires</h3><p class="hint">Un par ligne : date (AAAA-MM-JJ) | titre | texte. Ils s\'ajoutent au fil à la date choisie.</p>' +
+      field("Articles", "_posts", draft._posts, "area", ' rows="5"') + '</div>' +
+      '<div class="ed-card"><h3>Liste à ne pas oublier</h3><p class="hint">Une ligne par élément. Une ligne qui commence par # est un titre de rubrique.</p>' +
+      field("Liste", "_liste", draft._liste, "area", ' rows="14"') + '</div>' +
+      '<div class="savebar"><p class="msg' + (editMsgOk ? " ok" : "") + '" id="edMsg" role="status">' + esc(editMsg) + '</p>' +
+      '<button type="button" class="ghost" data-act="cancel">Annuler</button>' +
+      '<button type="button" class="primary" data-act="save">Enregistrer</button></div></div>';
+  }
+
+  function setPath(obj, path, val) {
+    var parts = path.split("."), o = obj;
+    for (var i = 0; i < parts.length - 1; i++) {
+      var k = parts[i];
+      if (o[k] == null || typeof o[k] !== "object") o[k] = {};
+      o = o[k];
+    }
+    o[parts[parts.length - 1]] = val;
+  }
+  function validate() {
+    if (!parse(draft.config.decouvertes)) return "Choisis la date de la première découverte.";
+    for (var i = 0; i < draft.countries.length; i++) {
+      var c = draft.countries[i], s = parse(c.start), e = parse(c.end), label = "Pays " + (i + 1);
+      if (!String(c.name).trim()) return label + " : indique le nom du pays.";
+      if (!s || !e) return label + " : choisis une date d'arrivée et de départ.";
+      if (e < s) return label + " : le départ est avant l'arrivée.";
+      if (!String(c.title).trim() || !String(c.text).trim()) return label + " : écris un titre et une mission.";
+      if (c.lat !== "" && c.lat != null && !isFinite(parseFloat(String(c.lat).replace(",", ".")))) return label + " : la latitude doit être un nombre.";
+      if (c.lon !== "" && c.lon != null && !isFinite(parseFloat(String(c.lon).replace(",", ".")))) return label + " : la longitude doit être un nombre.";
+    }
+    return "";
+  }
+  function num(v) { if (v === "" || v == null) return null; var n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : null; }
+  function cleanData() {
+    var list = draft.countries.map(function (c) {
+      var o = {
+        id: c.id, name: c.name.trim(), flag: (c.flag || "").trim(), start: c.start, end: c.end,
+        title: c.title.trim(), text: c.text.trim(), bonus: (c.bonus || "").trim(), proche: (c.proche || "").trim(),
+        photo: c.photo || "", langue: (c.langue || "").trim(),
+        capitale: (c.capitale || "").trim(), monnaie: (c.monnaie || "").trim(),
+        mots: textToMots(c._mots),
+        faits: String(c._faits || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean),
+        gout: { nom: ((c.gout && c.gout.nom) || "").trim(), texte: ((c.gout && c.gout.texte) || "").trim() },
+        sources: c.sources || []
+      };
+      if (c.rayon) o.rayon = c.rayon;
+      var la = num(c.lat), lo = num(c.lon);
+      if (la != null && lo != null) { o.lat = la; o.lon = lo; }
+      return o;
+    });
+    list.sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
+    return {
+      title: draft.title.trim() || "Missions du tour du monde", crew: draft.crew.trim(),
+      config: { prenom: draft.config.prenom.trim(), message: draft.config.message.trim(), decouvertes: draft.config.decouvertes },
+      countries: list, checklist: textToList(draft._liste), posts: textToPosts(draft._posts)
+    };
+  }
+
+  function buildDoc(d) {
+    var css = document.getElementById("css").textContent;
+    var code = document.getElementById("code").textContent;
+    var json = JSON.stringify(d, null, 2).replace(/</g, "\\u003c");
+    return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + RESET + '</style></head><body>\n' +
+      HEAD + '<style id="css">' + css + '</style>\n\n<div id="app"></div>\n\n' +
+      '<script type="application/json" id="trip-data">\n' + json + '\n<\/script>\n\n' + QRLIB +
+      '<script id="code">' + code + '<\/script>\n\n</body></html>';
+  }
+
+  function save() {
+    var err = validate();
+    if (err) { editMsg = err; editMsgOk = false; setMsg(); return; }
+    var clean = cleanData();
+    editMsg = "Enregistrement en cours…"; editMsgOk = true; setMsg();
+    var api = window.claude && window.claude.use ? window.claude.use("artifact") : Promise.resolve(null);
+    api.then(function (a) {
+      if (!a) throw { code: "not_granted" };
+      return a.publish(buildDoc(clean));
+    }).catch(function (e) {
+      var code = e && e.code;
+      editMsgOk = false;
+      if (code === "conflict") editMsg = "Une version plus récente existe déjà. La page va se recharger, refais ta modification.";
+      else if (code === "not_writer" || code === "not_granted") editMsg = "Tu n'as pas le droit de modifier cette page.";
+      else if (code === "rate_limited") editMsg = "Trop d'enregistrements d'affilée. Attends un instant.";
+      else editMsg = "Enregistrement impossible pour le moment. Réessaie dans un instant.";
+      setMsg();
+    });
+  }
+  function setMsg() {
+    var el = document.getElementById("edMsg");
+    if (el) { el.textContent = editMsg; el.className = "msg" + (editMsgOk ? " ok" : ""); }
+  }
+
+  /* Photo : réduite à 1000 px puis envoyée dans les fichiers de la page */
+  function uploadPhoto(file, i) {
+    editMsg = "Envoi de la photo…"; editMsgOk = true; setMsg();
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var max = 1000, sc = Math.min(1, max / Math.max(img.width, img.height));
+      var cv = document.createElement("canvas"); cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      cv.toBlob(function (blob) {
+        var p = window.claude && window.claude.use ? window.claude.use("assets") : Promise.resolve(null);
+        p.then(function (as) {
+          if (!as) throw { code: "unavailable" };
+          return as.upload(blob);
+        }).then(function (res) {
+          draft.countries[i].photo = res.url; editMsg = "Photo ajoutée. Pense à enregistrer."; editMsgOk = true; render();
+        }).catch(function () { editMsg = "Impossible d'ajouter la photo ici."; editMsgOk = false; setMsg(); });
+      }, "image/jpeg", 0.82);
+    };
+    img.onerror = function () { editMsg = "Ce fichier n'est pas une image lisible."; editMsgOk = false; setMsg(); };
+    img.src = url;
+  }
+
+  /* ---------- QR code ---------- */
+  function drawQr() {
+    var cv = document.getElementById("qrCanvas");
+    if (!cv) return;
+    var msg = document.getElementById("qrMsg");
+    var ctx = cv.getContext("2d");
+    if (typeof window.qrcode !== "function") { if (msg) msg.textContent = "Le générateur de QR code n'est pas disponible."; return; }
+    if (!/^https:\/\//.test(qrUrl)) {
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+      if (msg) msg.textContent = "Colle un lien qui commence par https://";
+      return;
+    }
+    if (msg) msg.textContent = "";
+    var qr = window.qrcode(0, "M");
+    qr.addData(qrUrl); qr.make();
+    var count = qr.getModuleCount(), quiet = 4, cell = Math.floor(cv.width / (count + quiet * 2));
+    var size = cell * (count + quiet * 2), off = Math.floor((cv.width - size) / 2);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = "#000";
+    for (var r = 0; r < count; r++) for (var c = 0; c < count; c++) {
+      if (qr.isDark(r, c)) ctx.fillRect(off + (c + quiet) * cell, off + (r + quiet) * cell, cell, cell);
+    }
+  }
+  function saveQr() {
+    var cv = document.getElementById("qrCanvas"), msg = document.getElementById("qrMsg");
+    if (!cv || !/^https:\/\//.test(qrUrl)) return;
+    var big = document.createElement("canvas"); big.width = 1000; big.height = 1000;
+    var bctx = big.getContext("2d"); bctx.imageSmoothingEnabled = false;
+    bctx.fillStyle = "#fff"; bctx.fillRect(0, 0, 1000, 1000);
+    bctx.drawImage(cv, 0, 0, 1000, 1000);
+    big.toBlob(function (blob) {
+      var p = window.claude && window.claude.use ? window.claude.use("downloads") : Promise.resolve(null);
+      p.then(function (dl) {
+        if (!dl) throw { code: "unavailable" };
+        return dl.save({ filename: "qr-tour-du-monde.png", data: blob });
+      }).then(function () { if (msg) msg.textContent = "Image enregistrée."; })
+        .catch(function (e) {
+          if (msg) msg.textContent = e && e.code === "declined" ? "Enregistrement annulé." : "Enregistrement impossible ici. Fais une capture d'écran du QR code.";
+        });
+    }, "image/png");
+  }
+
+  /* ---------- Confettis ---------- */
+  function confetti(done) {
+    var cv = document.getElementById("confetti");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!cv || reduce) { done(); return; }
+    cv.width = window.innerWidth; cv.height = window.innerHeight;
+    var ctx = cv.getContext("2d"), cols = ["#F2B84B", "#FFFFFF", "#8FE3DC", "#FF8A80", "#9AD0F5"], ps = [];
+    for (var i = 0; i < 150; i++) ps.push({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.6, vx: (Math.random() - .5) * 2, vy: 2 + Math.random() * 4, s: 6 + Math.random() * 7, c: cols[i % cols.length], r: Math.random() * 6, vr: (Math.random() - .5) * .3 });
+    var t0 = performance.now();
+    (function frame(t) {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ps.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore();
+      });
+      if (t - t0 < 1900) requestAnimationFrame(frame); else done();
+    })(t0);
+  }
+
+  /* ---------- Rendu et événements ---------- */
+  function render(focusSel) {
+    app.innerHTML = editing ? editorHtml() : viewHtml();
+    if (!editing && qrOpen) drawQr();
+    if (!editing) centerMap();
+    if (focusSel) { var el = document.querySelector(focusSel); if (el) el.focus(); }
+  }
+
+  function centerMap() {
+    var sc = document.querySelector(".mapscroll"), g = sc && sc.querySelector("g.sel circle");
+    if (!sc || !g) return;
+    var svg = sc.querySelector("svg"), x = parseFloat(g.getAttribute("cx")) / MW * svg.clientWidth;
+    sc.scrollLeft = Math.max(0, x - sc.clientWidth / 2);
+  }
+
+  function addItem(g) {
+    var inp = document.getElementById("add-" + g), tx = inp ? inp.value.trim().slice(0, 140) : "", ml = myList();
+    if (!ml[g]) return;
+    if (!tx) { if (inp) inp.focus(); return; }
+    ml[g].items.push({ t: tx, ok: false }); lastDel = null; persist(); render("#add-" + g);
+  }
+  function onAction(el) {
+    var act = el.getAttribute("data-act"), id = el.getAttribute("data-id"), i = +el.getAttribute("data-i");
+    if (act === "reveal") { saved.opened[id] = true; persist(); render('button[data-act="done"][data-id="' + id + '"]'); }
+    else if (act === "done") { saved.done[id] = !saved.done[id]; persist(); render('button[data-act="done"][data-id="' + id + '"]'); }
+    else if (act === "qz") { var q = +el.getAttribute("data-q"); if (!saved.quiz[q]) { saved.quiz[q] = id; persist(); render(); } }
+    else if (act === "hideinstall") { saved.hideInstall = true; persist(); render(); }
+    else if (act === "gomap") { selectedId = id; if (location.hash === "#carte") render(); else location.hash = "#carte"; }
+    else if (act === "li-del") { var gd = +el.getAttribute("data-g"), g0 = myList()[gd]; if (g0) { lastDel = { g: gd, i: i, it: g0.items.splice(i, 1)[0] }; persist(); render(); } }
+    else if (act === "li-undo") { if (lastDel && myList()[lastDel.g]) { myList()[lastDel.g].items.splice(lastDel.i, 0, lastDel.it); } lastDel = null; persist(); render(); }
+    else if (act === "li-add") { addItem(+el.getAttribute("data-g")); }
+    else if (act === "gr-add") {
+      var ng = document.getElementById("newgr"), nm = ng ? ng.value.trim().slice(0, 60) : "";
+      if (nm && myList().length < 40) { myList().push({ titre: nm, items: [] }); persist(); lastDel = null; render("#add-" + (myList().length - 1)); } else if (ng) ng.focus();
+    }
+    else if (act === "gr-del") { confirmGr = +el.getAttribute("data-g"); render('button[data-act="gr-yes"]'); }
+    else if (act === "gr-no") { confirmGr = -1; render(); }
+    else if (act === "gr-yes") { myList().splice(+el.getAttribute("data-g"), 1); confirmGr = -1; lastDel = null; persist(); render(); }
+    else if (act === "li-reset") { confirmReset = true; render('button[data-act="li-reset-yes"]'); }
+    else if (act === "li-reset-no") { confirmReset = false; render(); }
+    else if (act === "li-reset-yes") { saved.mylist = null; saved.list = {}; confirmReset = false; lastDel = null; persist(); render(); }
+    else if (act === "pin") { selectedId = id; render('button[data-act="pin"][aria-pressed="true"]'); }
+    else if (act === "gift") { confetti(function () { saved.gift = true; persist(); render(); window.scrollTo(0, 0); }); }
+    else if (act === "giftagain") { saved.gift = false; persist(); render(); }
+    else if (act === "preview") { preview = !preview; render('button[data-act="preview"]'); }
+    else if (act === "qr") { qrOpen = !qrOpen; render('button[data-act="qr"]'); }
+    else if (act === "qrsave") { saveQr(); }
+    else if (act === "edit") {
+      draft = JSON.parse(JSON.stringify(data));
+      draft.countries.forEach(function (c) { c._mots = motsToText(c.mots); c._faits = (c.faits || []).join("\n"); if (!c.gout) c.gout = { nom: "", texte: "" }; });
+      draft._liste = listToText(draft.checklist);
+      draft._posts = (draft.posts || []).map(function (p) { return [p.date, p.titre, p.texte || ""].join(" | "); }).join("\n");
+      editing = true; editMsg = ""; confirmDel = -1; render(); window.scrollTo(0, 0);
+    }
+    else if (act === "cancel") { editing = false; draft = null; render(); window.scrollTo(0, 0); }
+    else if (act === "add") {
+      draft.countries.push({ id: "p" + Date.now().toString(36), name: "", flag: "", start: "", end: "", title: "", text: "", bonus: "", proche: "", photo: "", langue: "", capitale: "", monnaie: "", _mots: "", _faits: "", gout: { nom: "", texte: "" }, sources: [] });
+      render('#f-countries-' + (draft.countries.length - 1) + '-name');
+    }
+    else if (act === "del") { confirmDel = i; render('button[data-act="delyes"]'); }
+    else if (act === "delno") { confirmDel = -1; render(); }
+    else if (act === "delyes") { draft.countries.splice(i, 1); confirmDel = -1; render(); }
+    else if (act === "photodel") { draft.countries[i].photo = ""; render(); }
+    else if (act === "save") { save(); }
+    else if (act === "rev") { revealed[id] = !revealed[id]; render(); }
+    else if (act === "more") { feedLimit += 10; render(); }
+    else if (act === "bkmake") {
+      saved.lastBackup = new Date().toISOString().slice(0, 10); persist();
+      var o = document.getElementById("bkOut"), lb = document.getElementById("bkLast");
+      if (o) { o.value = makeCode(); o.focus(); o.select(); }
+      if (lb) lb.textContent = lastBackupText();
+    }
+    else if (act === "bkcopy") {
+      var o2 = document.getElementById("bkOut"), bm = document.getElementById("bkMsg");
+      if (!o2 || !o2.value) { if (bm) bm.textContent = "Crée d'abord ton code."; return; }
+      var okc = function () { if (bm) bm.textContent = "Code copié."; };
+      var failc = function () { o2.focus(); o2.select(); if (bm) bm.textContent = "Copie impossible ici : le code est sélectionné, copie-le à la main."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(o2.value).then(okc, failc); else failc();
+    }
+    else if (act === "bkrestore") {
+      var inp = document.getElementById("bkIn"), bm2 = document.getElementById("bkMsg"), got = readCode(inp && inp.value);
+      if (!got) { if (bm2) bm2.textContent = "Ce code n'est pas valide. Vérifie qu'il est complet."; return; }
+      saved = migrate(got); persist(); render(); window.scrollTo(0, 0);
+    }
+  }
+
+  app.addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-act]");
+    if (!el || el.getAttribute("data-act") === "todo") return;
+    onAction(el);
+  });
+  app.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter" && ev.target.getAttribute && ev.target.getAttribute("data-addg") != null) { ev.preventDefault(); addItem(+ev.target.getAttribute("data-addg")); return; }
+    if (ev.key === "Enter" && ev.target.id === "newgr") { ev.preventDefault(); onAction(document.querySelector('[data-act="gr-add"]')); return; }
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    var el = ev.target.closest && ev.target.closest('g[data-act="pin"]');
+    if (el) { ev.preventDefault(); onAction(el); }
+  });
+  app.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (t.getAttribute && t.getAttribute("data-act") === "todo") {
+      var tg = myList()[+t.getAttribute("data-g")], ti = tg && tg.items[+t.getAttribute("data-i")];
+      if (ti) { ti.ok = t.checked; persist(); }
+      var kick = document.querySelector("header .kicker");
+      if (kick && currentRoute() === "liste") kick.textContent = listCount();
+      return;
+    }
+    if (t.getAttribute && t.getAttribute("data-photo") != null && t.files && t.files[0]) uploadPhoto(t.files[0], +t.getAttribute("data-photo"));
+  });
+  app.addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (t.id === "qrUrl") { qrUrl = t.value.trim(); drawQr(); return; }
+    var p = t.getAttribute && t.getAttribute("data-p");
+    if (!p || !draft) return;
+    setPath(draft, p, t.value);
+  });
+  window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
+
+  render();
+
+  // Le mode édition apparaît seulement pour la personne qui peut modifier la page.
+  if (window.claude && window.claude.use) {
+    window.claude.use("user").then(function (u) { return u ? u.canEdit() : false; })
+      .then(function (ok) { if (ok && !editing) { isEditor = true; render(); } })
+      .catch(function () {});
+  }
+})();
+</script>
+<script>
+if (!window.Capacitor && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body></html>

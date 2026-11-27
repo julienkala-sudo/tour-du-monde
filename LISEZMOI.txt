@@ -1,0 +1,24 @@
+MISSIONS TOUR DU MONDE : mise en ligne sur GitHub Pages (gratuit)
+
+1. Créer un compte sur https://github.com (gratuit). Le pseudo choisi fera partie de l'adresse.
+2. Bouton « New repository ». Nom : tour-du-monde. Choisir « Public ». Créer.
+3. Sur la page du dépôt : « uploading an existing file » (ou Add file > Upload files).
+   Glisser TOUT le contenu de ce dossier (index.html, sw.js, manifest.webmanifest, 404.html, le dossier icons).
+   Bouton « Commit changes ».
+4. Settings > Pages > Source : « Deploy from a branch », Branch : main, dossier / (root). Save.
+5. Attendre 1 à 2 minutes. L'adresse est : https://VOTRE-PSEUDO.github.io/tour-du-monde/
+
+INSTALLER SUR LE TÉLÉPHONE
+- iPhone : ouvrir l'adresse dans Safari > bouton Partager > « Sur l'écran d'accueil ».
+- Android : ouvrir dans Chrome > menu ⋮ > « Installer l'application ».
+Ensuite, toujours ouvrir l'appli depuis l'icône.
+
+METTRE À JOUR L'APPLI SANS PERDRE LES DONNÉES
+- Sur GitHub : Add file > Upload files, déposer le nouveau index.html (et sw.js s'il est fourni), Commit.
+- L'appli se met à jour toute seule à la prochaine ouverture avec Internet.
+- La progression (missions, tampons, quiz, liste) est rangée dans le téléphone, à part du code :
+  une mise à jour ne l'efface jamais.
+- Règles à respecter : garder la même adresse (ne pas renommer le dépôt ni le compte),
+  ne pas supprimer le dépôt. Changer d'adresse = repartir avec un code de sauvegarde.
+- Filet de sécurité : dans l'appli, accueil > « Sauvegarder ou récupérer ma progression » > Créer mon code.
+
