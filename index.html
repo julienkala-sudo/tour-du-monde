@@ -327,6 +327,12 @@ details ul { margin: 6px 0 0; padding-left: 1.1em; font-size: 14px; }
 .install { border: 2px dashed var(--accent); }
 .install p { margin: 0; max-width: 60ch; }
 
+.asavoir { background: var(--stamp-bg); border-left: 4px solid var(--accent); border-radius: 4px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.asavoir span { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.asavoir p { margin: 0; }
+.maj { margin: 0; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.maj b { font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; background: var(--accent); color: var(--accent-fg); padding: 2px 8px; border-radius: 3px; transform: rotate(-2deg); }
+
 /* Barre propriétaire */
 .ownerbar {
   display: flex; flex-wrap: wrap; gap: 8px; padding: 12px;
@@ -389,7 +395,8 @@ textarea { resize: vertical; min-height: 84px; }
  "config": {
   "prenom": "Romain",
   "message": "Voici ton cadeau : une application pour suivre votre tour du monde. D'ici le départ, un nouvel article apparaît chaque jour dans ton fil : un fait, un mot à apprendre, un plat à goûter. Une fois sur place, chaque pays cache une mission à ouvrir le jour de votre arrivée. Ton premier défi t'attend à l'intérieur.",
-  "decouvertes": "2026-11-28"
+  "decouvertes": "2026-11-28",
+  "maj": "2026-11-28"
  },
  "countries": [
   {
@@ -453,7 +460,8 @@ textarea { resize: vertical; min-height: 84px; }
     }
    ],
    "capitale": "Washington D.C.",
-   "monnaie": "le dollar américain (USD)"
+   "monnaie": "le dollar américain (USD)",
+   "asavoir": "Le président des États-Unis est Donald Trump. Son mandat se termine le 20 janvier 2029, à midi (heure de Washington)."
   },
   {
    "id": "mx",
@@ -1245,6 +1253,12 @@ textarea { resize: vertical; min-height: 84px; }
     }
   } catch (e) {}
   var askedPersist = false;
+  /* Date de mise à jour : « Nouveau » s'affiche pendant la première visite qui suit une mise à jour */
+  var newMaj = false;
+  try {
+    var majNow = JSON.parse(document.getElementById("trip-data").textContent).config.maj || "";
+    if (majNow && saved.seenMaj !== majNow) { newMaj = !!saved.seenMaj; saved.seenMaj = majNow; localStorage.setItem(KEY, JSON.stringify(saved)); }
+  } catch (e) {}
   function persist() {
     try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
     /* Demande au navigateur de ne pas vider ces données pour faire de la place (après un premier geste, pour éviter toute fenêtre au chargement). */
@@ -1295,8 +1309,8 @@ textarea { resize: vertical; min-height: 84px; }
     ["gout", "m0", "f0", "pays", "m1", "m2", "f1", "m3", "f2"]
   ];
   var TAIL = ["qcap", "r0", "pack", "qmon", "r1", "teaser", "r2", "r3", "compte"];
-  var LABEL = { pays: "Le pays en bref", f: "Le saviez-vous ?", m: "Le mot du jour", gout: "À goûter", qcap: "Question express", qmon: "Question express", r: "Tu t'en souviens ?", pack: "Le pack de survie", teaser: "Une mission vous attend", compte: "Compte à rebours", jalon: "Compte à rebours", prepa: "À préparer", custom: "Message" };
-  var MILESTONES = { 200: "Plus que 200 jours. Le temps de préparer les sacs, les papiers et les envies.", 150: "150 jours : le voyage se rapproche.", 100: "Cent jours ! C'est le bon moment pour vérifier les passeports et les visas.", 75: "75 jours avant le départ. Un coup d'œil à la liste « À emporter » ?", 50: "50 jours. On commence à y croire vraiment.", 30: "Un mois avant le départ : les valises peuvent commencer à se remplir.", 21: "Trois semaines. Pensez aux dernières vaccinations et à l'assurance.", 14: "Deux semaines avant le départ !", 7: "Une semaine. Dernière ligne droite.", 3: "Trois jours.", 1: "Demain, c'est le grand départ !" };
+  var LABEL = { pays: "Le pays en bref", f: "Le savais-tu ?", m: "Le mot du jour", gout: "À goûter", qcap: "Question express", qmon: "Question express", r: "Tu t'en souviens ?", pack: "Le pack de survie", teaser: "Une mission t'attend", compte: "Compte à rebours", jalon: "Compte à rebours", prepa: "À préparer", custom: "Message" };
+  var MILESTONES = { 200: "Plus que 200 jours. Le temps de préparer les sacs, les papiers et les envies.", 150: "150 jours : le voyage se rapproche.", 100: "Cent jours ! C'est le bon moment pour vérifier les passeports et les visas.", 75: "75 jours avant le départ. Un coup d'œil à la liste « À emporter » ?", 50: "50 jours. On commence à y croire vraiment.", 30: "Un mois avant le départ : les valises peuvent commencer à se remplir.", 21: "Trois semaines. Pense aux dernières vaccinations et à l'assurance.", 14: "Deux semaines avant le départ !", 7: "Une semaine. Dernière ligne droite.", 3: "Trois jours.", 1: "Demain, c'est le grand départ !" };
   var revealed = {}, feedLimit = 10;
 
   function langShort(c) { return String(c.langue || "").split(" (")[0]; }
@@ -1351,6 +1365,11 @@ textarea { resize: vertical; min-height: 84px; }
     return '<div class="scene flagonly ' + cls + '"><span aria-hidden="true">' + esc(c.flag || "") + '</span></div>';
   }
 
+  /* « À savoir » : une info d'actualité par pays, à tenir à jour (une ligne par info) */
+  function aSavoir(c) {
+    var l = String(c.asavoir || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+    return l.length ? '<div class="asavoir"><span>À savoir</span>' + l.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join("") + '</div>' : "";
+  }
   function sourcesHtml(c) {
     var li = (c.sources || []).map(function (s) {
       var u = safeUrl(s.url);
@@ -1375,7 +1394,7 @@ textarea { resize: vertical; min-height: 84px; }
       v.body = '<ul class="kv">' + (c.capitale ? '<li><span>Capitale</span><b>' + esc(c.capitale) + '</b></li>' : "") +
         (c.monnaie ? '<li><span>Monnaie</span><b>' + esc(c.monnaie) + '</b></li>' : "") +
         (c.langue ? '<li><span>Langue</span><b>' + esc(c.langue) + '</b></li>' : "") +
-        '<li><span>Votre séjour</span><b>' + fmtRange(r.s, r.e) + '</b></li></ul>';
+        '<li><span>Ton séjour</span><b>' + fmtRange(r.s, r.e) + '</b></li></ul>' + aSavoir(c);
     } else if (kind === "f") {
       v.title = esc(c.name); v.body = '<p>' + esc(c.faits[i]) + '</p>'; v.src = sourcesHtml(c);
     } else if (kind === "m") {
@@ -1392,12 +1411,12 @@ textarea { resize: vertical; min-height: 84px; }
       var w2 = c.mots[i];
       v.title = esc(c.name) + " : comment dit-on « " + esc(w2.fr) + " » ?"; v.body = ans('<b>' + esc(w2.local) + '</b> · ' + esc(w2.phon));
     } else if (kind === "pack") {
-      v.title = esc(c.name) + " : les " + c.mots.length + " mots à connaître"; v.body = wordsList(c) + '<p class="hint">Essayez de les dire à voix haute, tous ensemble.</p>';
+      v.title = esc(c.name) + " : les " + c.mots.length + " mots à connaître"; v.body = wordsList(c) + '<p class="hint">Essaie de les dire à voix haute, avec toute la famille.</p>';
     } else if (kind === "teaser") {
-      v.title = esc(c.name); v.body = '<p>Une mission vous attend ici. Elle s\'ouvre le ' + esc(fmtFull(r.s)) + ', le jour de votre arrivée, pas avant !</p>';
+      v.title = esc(c.name); v.body = '<p>Une mission t\'attend ici. Elle s\'ouvre le ' + esc(fmtFull(r.s)) + ', le jour de ton arrivée, pas avant !</p>';
     } else if (kind === "compte") {
       var n = Math.round((r.s - p.date) / DAY);
-      v.title = "Plus que " + n + " jour" + (n > 1 ? "s" : "") + " avant " + esc(c.name); v.body = '<p>Arrivée prévue le ' + esc(fmtFull(r.s)) + '.</p>';
+      v.title = "Plus que " + n + " jour" + (n > 1 ? "s" : "") + " avant " + esc(c.name); v.body = '<p>Ton arrivée est prévue le ' + esc(fmtFull(r.s)) + '.</p>';
     } else if (kind === "jalon") {
       v.title = "J-" + p.left; v.body = '<p>' + esc(MILESTONES[p.left]) + '</p>';
     } else if (kind === "prepa") {
@@ -1566,7 +1585,7 @@ textarea { resize: vertical; min-height: 84px; }
     var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
     if (standalone) return "";
     return '<section class="card install"><h3>Installe l\'appli sur ton téléphone</h3>' +
-      '<p><b>iPhone</b> : dans Safari, touche le bouton Partager puis « Sur l\'écran d\'accueil ».<br><b>Android</b> : dans Chrome, menu ⋮ puis « Installer l\'application ».</p>' +
+      '<p>Dans Safari, touche le bouton Partager (le carré avec une flèche), puis « Sur l\'écran d\'accueil ».</p>' +
       '<p class="hint">Ensuite, ouvre-la toujours depuis l\'icône : sur iPhone, l\'appli installée garde sa propre mémoire, séparée de Safari. Si tu as déjà commencé ici, crée un code de sauvegarde (en bas de l\'accueil) et colle-le dans l\'appli installée.</p>' +
       '<button type="button" class="ghost small" data-act="hideinstall" style="align-self:flex-start">C\'est fait, masquer</button></section>';
   }
@@ -1599,7 +1618,9 @@ textarea { resize: vertical; min-height: 84px; }
       '<a href="#missions"><b>Missions</b><span>Une par pays</span></a>' +
       '<a href="#passeport"><b>Passeport</b><span>Les tampons</span></a>' +
       '<a href="#liste"><b>À emporter</b><span>Ne rien oublier</span></a></div>';
-    return '<header><p class="kicker">' + esc(data.crew) + '</p><h1>' + esc(data.title) + '</h1></header>' +
+    var majD = parse(data.config.maj);
+    var maj = majD ? '<p class="maj">' + (newMaj ? '<b>Nouveau</b> ' : "") + 'Appli mise à jour le ' + esc(fmtFull(majD)) + '</p>' : "";
+    return '<header><p class="kicker">' + esc(data.crew) + '</p><h1>' + esc(data.title) + '</h1>' + maj + '</header>' +
       count + installHint() + strip + quizHtml(rows) +
       '<div class="section-head"><h2>Le fil du jour</h2></div>' + note + '<div class="feed">' + feed + '</div>' + cut + backupHtml();
   }
@@ -1713,7 +1734,7 @@ textarea { resize: vertical; min-height: 84px; }
     var hero = '<figure class="polaroid hero">' + sceneHtml(c, "") + '<figcaption><span>' + esc(c.flag || "") + " " + esc(c.name) + '</span><small>' + fmtRange(r.s, r.e) + '</small></figcaption></figure>';
     var info = '<ul class="kv">' + (c.capitale ? '<li><span>Capitale</span><b>' + esc(c.capitale) + '</b></li>' : "") +
       (c.monnaie ? '<li><span>Monnaie</span><b>' + esc(c.monnaie) + '</b></li>' : "") +
-      (c.langue ? '<li><span>Langue</span><b>' + esc(c.langue) + '</b></li>' : "") + '</ul>';
+      (c.langue ? '<li><span>Langue</span><b>' + esc(c.langue) + '</b></li>' : "") + '</ul>' + aSavoir(c);
     var all = buildFeed(rows).filter(function (p) { return p.r && p.r.c.id === c.id && p.key !== "pays"; });
     var vis = visiblePosts(all, today);
     var list = vis.slice().reverse().map(function (p) { return postHtml(p, today, true); }).join("");
@@ -1875,6 +1896,7 @@ textarea { resize: vertical; min-height: 84px; }
         '<input type="file" id="ph-' + i + '" accept="image/*" data-photo="' + i + '"></div></div>' +
         field("Langue des mots", p + "langue", c.langue) +
         field("Capitale", p + "capitale", c.capitale) + field("Monnaie", p + "monnaie", c.monnaie) +
+        field("À savoir : actualité à tenir à jour (une info par ligne)", p + "asavoir", c.asavoir || "", "area") +
         field("Mots (un par ligne : français | local | prononciation)", p + "_mots", c._mots, "area", ' rows="4"') +
         field("Faits surprenants (un par ligne)", p + "_faits", c._faits, "area", ' rows="4"') +
         field("Plat ou saveur : nom", p + "gout.nom", c.gout && c.gout.nom) +
@@ -1928,7 +1950,7 @@ textarea { resize: vertical; min-height: 84px; }
         id: c.id, name: c.name.trim(), flag: (c.flag || "").trim(), start: c.start, end: c.end,
         title: c.title.trim(), text: c.text.trim(), bonus: (c.bonus || "").trim(), proche: (c.proche || "").trim(),
         photo: c.photo || "", langue: (c.langue || "").trim(),
-        capitale: (c.capitale || "").trim(), monnaie: (c.monnaie || "").trim(),
+        capitale: (c.capitale || "").trim(), monnaie: (c.monnaie || "").trim(), asavoir: (c.asavoir || "").trim(),
         mots: textToMots(c._mots),
         faits: String(c._faits || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean),
         gout: { nom: ((c.gout && c.gout.nom) || "").trim(), texte: ((c.gout && c.gout.texte) || "").trim() },
