@@ -1,6 +1,6 @@
 /* Service worker : rend l'appli utilisable hors connexion et fait arriver les mises à jour.
    Il ne touche jamais à la progression, qui est rangée à part (localStorage) et reste en place à chaque mise à jour. */
-const VERSION = "tdm-20261128-193002";
+const VERSION = "tdm-20261128-193356";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png"];
 
 self.addEventListener("install", (e) => {
