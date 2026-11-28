@@ -333,6 +333,10 @@ details ul { margin: 6px 0 0; padding-left: 1.1em; font-size: 14px; }
 .maj { margin: 0; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .maj b { font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; background: var(--accent); color: var(--accent-fg); padding: 2px 8px; border-radius: 3px; transform: rotate(-2deg); }
 
+.asavoir a.ext { font-weight: 700; color: var(--accent); width: fit-content; padding: 6px 0; }
+.feedinfo { margin: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1.5px dashed var(--line); border-radius: 6px; font-size: 14px; color: var(--muted); max-width: 60ch; }
+.feedinfo b { font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+
 /* Barre propriétaire */
 .ownerbar {
   display: flex; flex-wrap: wrap; gap: 8px; padding: 12px;
@@ -461,7 +465,7 @@ textarea { resize: vertical; min-height: 84px; }
    ],
    "capitale": "Washington D.C.",
    "monnaie": "le dollar américain (USD)",
-   "asavoir": "Le président des États-Unis est Donald Trump. Son mandat se termine le 20 janvier 2029, à midi (heure de Washington)."
+   "asavoir": "Le président des États-Unis est Donald Trump. Son mandat se termine le 20 janvier 2029, à midi (heure de Washington). | https://expansion.mx/mundo/2026/11/04/cuando-termina-mandato-de-donald-trump | Expansión, en espagnol"
   },
   {
    "id": "mx",
@@ -1368,7 +1372,11 @@ textarea { resize: vertical; min-height: 84px; }
   /* « À savoir » : une info d'actualité par pays, à tenir à jour (une ligne par info) */
   function aSavoir(c) {
     var l = String(c.asavoir || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
-    return l.length ? '<div class="asavoir"><span>À savoir</span>' + l.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join("") + '</div>' : "";
+    /* Format d'une ligne : texte | https://lien-de-l-article | nom de la source */
+    return l.length ? '<div class="asavoir"><span>À savoir</span>' + l.map(function (s) {
+      var parts = s.split("|").map(function (x) { return x.trim(); }), u = safeUrl(parts[1] || "");
+      return '<p>' + esc(parts[0]) + '</p>' + (u ? '<a class="ext" href="' + esc(u) + '" target="_blank" rel="noopener">Lire l\'article' + (parts[2] ? " (" + esc(parts[2]) + ")" : "") + ' ↗</a>' : "");
+    }).join("") + '</div>' : "";
   }
   function sourcesHtml(c) {
     var li = (c.sources || []).map(function (s) {
@@ -1394,7 +1402,7 @@ textarea { resize: vertical; min-height: 84px; }
       v.body = '<ul class="kv">' + (c.capitale ? '<li><span>Capitale</span><b>' + esc(c.capitale) + '</b></li>' : "") +
         (c.monnaie ? '<li><span>Monnaie</span><b>' + esc(c.monnaie) + '</b></li>' : "") +
         (c.langue ? '<li><span>Langue</span><b>' + esc(c.langue) + '</b></li>' : "") +
-        '<li><span>Ton séjour</span><b>' + fmtRange(r.s, r.e) + '</b></li></ul>' + aSavoir(c);
+        '<li><span>Votre séjour</span><b>' + fmtRange(r.s, r.e) + '</b></li></ul>' + aSavoir(c);
     } else if (kind === "f") {
       v.title = esc(c.name); v.body = '<p>' + esc(c.faits[i]) + '</p>'; v.src = sourcesHtml(c);
     } else if (kind === "m") {
@@ -1612,7 +1620,8 @@ textarea { resize: vertical; min-height: 84px; }
       feed = shown.map(function (p) { return postHtml(p, today, false); }).join("") +
         (newest.length > feedLimit ? '<button type="button" class="ghost" data-act="more" style="align-self:center">Voir les articles plus anciens</button>' : '<p class="next" style="text-align:center">C\'est le début du fil.</p>');
     }
-    var note = today >= first ? '<p class="next">Les articles du jour s\'arrêtent au départ. Retrouvez les missions dans l\'onglet Missions.</p>' : "";
+    var note = today >= first ? '<p class="next">Les articles du jour s\'arrêtent au départ. Retrouvez les missions dans l\'onglet Missions.</p>'
+      : '<p class="feedinfo"><b>1 article par jour</b> Chaque jour, un nouvel article apparaît ici jusqu\'au départ : un fait, un mot à apprendre, un plat… Fais défiler pour retrouver les précédents.</p>';
     var cut = '<div class="shortcuts">' +
       '<a href="#carte"><b>Carte</b><span>Les ' + rows.length + ' pays</span></a>' +
       '<a href="#missions"><b>Missions</b><span>Une par pays</span></a>' +
