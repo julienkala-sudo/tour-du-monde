@@ -400,7 +400,7 @@ textarea { resize: vertical; min-height: 84px; }
   "prenom": "Romain",
   "message": "Voici ton cadeau : une application pour suivre votre tour du monde. D'ici le départ, un nouvel article apparaît chaque jour dans ton fil : un fait, un mot à apprendre, un plat à goûter. Une fois sur place, chaque pays cache une mission à ouvrir le jour de votre arrivée. Ton premier défi t'attend à l'intérieur.",
   "decouvertes": "2026-11-28",
-  "maj": "2026-11-28"
+  "maj": "2026-12-05"
  },
  "countries": [
   {
@@ -1516,9 +1516,14 @@ textarea { resize: vertical; min-height: 84px; }
     }
     return qs;
   }
+  /* Quiz terminé : il reste affiché le temps de voir le score, puis disparaît à la prochaine ouverture de l'appli */
+  var quizDoneAtOpen = null;
   function quizHtml(rows) {
     var qs = quizQuestions(rows);
     if (!qs.length) return "";
+    var allDone = qs.every(function (q, qi) { return !!saved.quiz[qi]; });
+    if (quizDoneAtOpen === null) quizDoneAtOpen = allDone;
+    if (allDone && quizDoneAtOpen && !everything()) return "";
     var score = 0, answered = 0;
     var body = qs.map(function (q, qi) {
       var chosen = saved.quiz[qi];
