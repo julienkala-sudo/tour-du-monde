@@ -400,7 +400,7 @@ textarea { resize: vertical; min-height: 84px; }
   "prenom": "Romain",
   "message": "Voici ton cadeau : une application pour suivre votre tour du monde. D'ici le départ, un nouvel article apparaît chaque jour dans ton fil : un fait, un mot à apprendre, un plat à goûter. Une fois sur place, chaque pays cache une mission à ouvrir le jour de votre arrivée. Ton premier défi t'attend à l'intérieur.",
   "decouvertes": "2026-11-28",
-  "maj": "2026-12-05"
+  "maj": "2026-12-06"
  },
  "countries": [
   {
@@ -1124,7 +1124,8 @@ textarea { resize: vertical; min-height: 84px; }
    "titre": "Argent",
    "items": [
     "Cartes bancaires sans frais à l'étranger, et prévenir la banque",
-    "Une petite réserve d'argent liquide de secours"
+    "Une petite réserve d'argent liquide de secours",
+    "Faire un compte Revolut"
    ]
   },
   {
@@ -1153,7 +1154,13 @@ textarea { resize: vertical; min-height: 84px; }
    ]
   }
  ],
- "posts": []
+ "posts": [],
+ "listeAjouts": [
+  {
+   "groupe": "Argent",
+   "item": "Faire un compte Revolut"
+  }
+ ]
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -1466,7 +1473,7 @@ textarea { resize: vertical; min-height: 84px; }
     try {
       var o = JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));
       if (!o || typeof o !== "object") return null;
-      var out = { opened: {}, done: {}, quiz: {}, list: {}, mylist: cleanMyList(o.mylist), gift: !!o.gift, lastBackup: typeof o.lastBackup === "string" ? o.lastBackup : "" };
+      var out = { opened: {}, done: {}, quiz: {}, list: {}, mylist: cleanMyList(o.mylist), gift: !!o.gift, lastBackup: typeof o.lastBackup === "string" ? o.lastBackup : "" , ajoutsVus: Array.isArray(o.ajoutsVus) ? o.ajoutsVus.filter(function (x) { return typeof x === "string"; }).slice(0, 500) : [] };
       ["opened", "done", "quiz", "list"].forEach(function (k) { if (o[k] && typeof o[k] === "object") out[k] = o[k]; });
       return out;
     } catch (e) { return null; }
@@ -1804,13 +1811,31 @@ textarea { resize: vertical; min-height: 84px; }
 
   /* Liste personnelle : modifiable par celui qui l'utilise */
   var confirmReset = false, confirmGr = -1, lastDel = null;
+  /* Éléments ajoutés à la liste après coup : ils arrivent aussi dans une liste déjà personnalisée, une seule fois
+     (si Romain les retire ensuite, ils ne reviennent pas). */
+  function ajoutKey(a) { return a.groupe + "|" + a.item; }
   function myList() {
+    var ajouts = Array.isArray(data.listeAjouts) ? data.listeAjouts : [];
+    if (!Array.isArray(saved.ajoutsVus)) saved.ajoutsVus = [];
     if (!saved.mylist) {
       saved.mylist = (data.checklist || []).map(function (g, gi) {
         return { titre: g.titre, items: (g.items || []).map(function (t) { return { t: t, ok: !!(saved.list && saved.list[gi + "|" + t]) }; }) };
       });
+      ajouts.forEach(function (a) { if (saved.ajoutsVus.indexOf(ajoutKey(a)) < 0) saved.ajoutsVus.push(ajoutKey(a)); });
       persist();
     }
+    var changed = false;
+    ajouts.forEach(function (a) {
+      var k = ajoutKey(a);
+      if (!a.groupe || !a.item || saved.ajoutsVus.indexOf(k) >= 0) return;
+      saved.ajoutsVus.push(k); changed = true;
+      var exists = saved.mylist.some(function (g) { return g.items.some(function (it) { return it.t === a.item; }); });
+      if (exists) return;
+      var g = saved.mylist.filter(function (x) { return x.titre === a.groupe; })[0];
+      if (!g) { g = { titre: a.groupe, items: [] }; saved.mylist.push(g); }
+      g.items.push({ t: a.item, ok: false });
+    });
+    if (changed) persist();
     return saved.mylist;
   }
   function listCount() { var n = 0, d = 0; myList().forEach(function (g) { g.items.forEach(function (it) { n++; if (it.ok) d++; }); }); return d + " sur " + n + " cochés"; }
@@ -1979,7 +2004,7 @@ textarea { resize: vertical; min-height: 84px; }
     return {
       title: draft.title.trim() || "Missions du tour du monde", crew: draft.crew.trim(),
       config: { prenom: draft.config.prenom.trim(), message: draft.config.message.trim(), decouvertes: draft.config.decouvertes },
-      countries: list, checklist: textToList(draft._liste), posts: textToPosts(draft._posts)
+      countries: list, checklist: textToList(draft._liste), posts: textToPosts(draft._posts), listeAjouts: draft.listeAjouts || []
     };
   }
 
